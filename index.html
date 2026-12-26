@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R9-SIX-VIDEOS-MASKS"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R10-MULTIMEDIA-HOVER"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#febdd3"><title>Riya Sharma — Portfolio</title>
 <!-- RIYA-R9 — CONTENT EDITOR: projects, videos, links and photos -->
 <script>
@@ -693,6 +693,7 @@ let lastX=-999,lastY=-999,lastTrail=0,photoCounter=0;function spawnPhoto(x,y){if
 $("#about").addEventListener("pointermove",e=>{if(current==="about"&&!reduce&&scrollY<innerHeight*.72&&e.pointerType!=="touch")spawnPhoto(e.clientX,e.clientY)});$("#about").addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&!reduce)spawnPhoto(e.clientX,e.clientY)});
 function startFilmCount(token){let count=$("#motion-count");count.textContent="00";animate(780,t=>{if(routeToken===token)count.textContent=String(Math.ceil(t*100)).padStart(2,"0")}).then(()=>{if(routeToken===token&&current==="multimedia"&&scrollY<50&&!reduce)setTimeout(()=>{if(routeToken===token&&scrollY<50)$("#film-stack").scrollIntoView({behavior:"smooth"})},600)})}
 const stack=$("#film-stack"),modal=$("#film-modal");
+window.addEventListener("blur",()=>$("#explore-cursor").classList.remove("visible"));
 // Multimedia gallery: show the actual uploaded cover until the visitor opens a film.
 CFG.films.forEach((f)=>{
   const b=document.createElement("button");
@@ -726,7 +727,20 @@ CFG.films.forEach((f)=>{
     im.src=f.poster;
   }
   stack.append(b);
-  b.onclick=()=>openFilm(f);
+  // Match the My Work cursor badge. The cover remains the clickable button.
+  const explore=$("#explore-cursor");
+  const showExplore=e=>{
+    if(e.pointerType!=="mouse"||modal.open||current!=="multimedia")return;
+    explore.style.left=e.clientX+"px";
+    explore.style.top=e.clientY+"px";
+    explore.classList.add("visible");
+  };
+  const hideExplore=()=>explore.classList.remove("visible");
+  b.addEventListener("pointerenter",showExplore);
+  b.addEventListener("pointermove",showExplore);
+  b.addEventListener("pointerleave",hideExplore);
+  b.addEventListener("pointercancel",hideExplore);
+  b.onclick=()=>{hideExplore();openFilm(f)};
 });
 function pauseFilms(){
   // There are no autoplaying videos in the gallery; only the opened player may play.
