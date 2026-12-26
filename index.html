@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riya Sharma — Portfolio</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head><body><header><a class="brand" href="#home">RIYA SHARMA</a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Process</a><button id="resume">Resume</button></nav><div id="contact"><button id="talk" aria-expanded="false" aria-controls="links">Let's Talk</button><div id="links" hidden><button data-link="linkedin">LinkedIn</button><button data-link="behance">Behance</button><button data-link="instagram">Instagram</button><a href="#booking">Book a call</a></div></div></header><main id="main" tabindex="-1"></main><dialog id="pdf"><button id="close">Close ×</button><h2>Resume</h2><p>A public-facing PDF will be added here.</p></dialog><footer><span>DESIGN THROUGH EXPLORATION.</span><button id="sound" aria-pressed="false">SOUND OFF</button></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#febdd3"><title>Riya Sharma — Portfolio</title>
+<link rel="stylesheet" href="./style.css?v=2">
+<script defer src="./content.js"></script><script defer src="./container-geometry.js?v=2"></script><script defer src="./script.js?v=2"></script>
+</head>
+<body data-page="home">
+<header class="header">
+ <button class="wordmark" data-go="home" aria-label="Riya Sharma — Home">RIYA SHARMA</button>
+ <nav class="nav" aria-label="Main navigation"><button data-go="home" aria-current="page">Home</button><button data-go="about">About</button><button data-go="work">Process</button><button data-go="resume">Resume</button></nav>
+ <div class="contact" id="contact">
+  <button id="talk" aria-haspopup="true" aria-expanded="false">Let's Talk</button>
+  <div class="contact-menu" id="contact-menu" hidden><span class="menu-glide"></span><button data-contact="linkedin">LinkedIn ↗</button><button data-contact="behance">Behance ↗</button><button data-contact="instagram">Instagram ↗</button><button data-contact="booking">Book a call ↗</button></div>
+ </div>
+</header>
+<main id="main">
+<section id="home" class="page home active" aria-label="Portfolio entrance">
+ <div id="machine" class="machine">
+  <div id="stage" class="stage">
+   <div class="rail"></div>
+   <div class="hero-title" aria-hidden="true">PORTFOLIO</div>
+   <div class="crane" id="crane" aria-hidden="true">
+     <div class="carriage"></div><div class="cable"></div>
+     <div class="gripper"><div class="arm left-arm"><i></i></div><div class="arm right-arm"><i></i></div><div class="gripper-hub"></div></div>
+   </div>
+   <div id="cargo"></div>
+   <div id="opened" class="opened" hidden>
+     <div class="container-interior"><div class="blank-wall"></div></div><div class="preview-content" id="preview-content"></div>
+     <div class="door left-door"></div><div class="door right-door"></div>
+     <div class="open-hook"></div>
+   </div>
+   <div class="instruction" id="instruction" aria-live="polite">Pick a container</div>
+  </div>
+ </div>
+ <button id="return-box" class="return-box" hidden>← Put it back</button>
+</section>
+<section id="work" class="page work" hidden>
+ <div class="work-intro"><div class="my-work-title"><span>MY</span><div id="work-cycle" class="work-cycle"></div><span>WORK</span></div><button class="scroll-cue" data-scroll="work-gallery">Scroll to explore ↓</button></div>
+ <div id="work-gallery" class="work-gallery"><div class="gallery-word" aria-hidden="true">PORTFOLIO</div><div id="gallery-cards" class="gallery-cards"></div><p class="gallery-caption">I am a designer to brands<br>with something to say.</p></div>
+ <footer class="page-footer"><button data-go="home">← Back to containers</button><button data-go="multimedia">Multimedia ↗</button></footer>
+</section>
+<section id="about" class="page about" hidden>
+ <div class="photo-trail" id="photo-trail" aria-hidden="true"></div>
+ <div class="about-center"><h1>RIYA SHARMA</h1><p>VISUAL STORYTELLER | UX/UI DESIGNER | GRAPHIC DESIGNER | MULTIMEDIA CREATOR</p></div>
+ <div class="about-bottom"><span>Move the cursor</span><button data-scroll="about-more">More about me ↓</button></div>
+ <div id="about-more" class="about-more"><p class="mini-label">DESIGNER IN THE MAKING</p><h2>Curiosity is my starting point.</h2><p>I see design as a constant process of exploration. I like experimenting with ideas, challenging conventional patterns and turning imagination into tangible visual experiences.</p><button data-go="work" class="pill">Explore my work ↗</button></div>
+</section>
+<section id="multimedia" class="page multimedia" hidden>
+ <div class="motion-intro"><div class="motion-count" id="motion-count">00</div><p>MULTIMEDIA</p></div>
+ <aside class="motion-label">Multi Media | Motion Graphics &amp; Video editing</aside><button class="motion-sound" id="video-sound">◖ Sound off</button><div class="motion-scroll" id="motion-scroll">[scroll]</div>
+ <div id="film-stack" class="film-stack"></div>
+ <footer class="page-footer"><button data-go="home">← Back to containers</button><button data-go="work">My work ↗</button></footer>
+</section>
+<section id="welcome" class="page welcome" hidden><div class="simple-center"><h1>HI! I AM RIYA.</h1><h2>WELCOME TO MY PORTFOLIO.</h2><p>Explore my experiments in design, motion and creative technology.</p><button data-go="work" class="pill">My work ↗</button><button data-go="home" class="pill outline">← Containers</button></div></section>
+<section id="game" class="page game" hidden><div class="game-layout"><div><span class="mini-label">PLAYGROUND</span><h1>PAPER<br>WORLD.</h1><p>A playful interactive experiment made through AI-assisted creative coding.</p><button class="pill" id="load-game">Play here →</button><a class="pill outline" href="https://playpaperworld.netlify.app/" target="_blank" rel="noopener">Open game ↗</a></div><div class="game-showcase" id="game-showcase"><div class="paper-world" aria-hidden="true"><span class="paper-sun"></span><span class="paper-hill one"></span><span class="paper-hill two"></span><span class="paper-hill three"></span><span class="paper-boat">➤</span></div><p>Paper World</p></div></div></section>
+<section id="playlist" class="page playlist" hidden><div class="playlist-layout"><div class="record" aria-hidden="true"><div class="record-center"><span>RIYA<br>SHARMA</span></div></div><div><span class="mini-label">LISTEN WHILE YOU EXPLORE</span><h1>PLAYLIST.</h1><p>A soundtrack for the creative process.</p><div id="spotify-player"></div><a id="spotify-link" class="pill" href="https://open.spotify.com/playlist/6wJHiX2Xa1OzEKY15sfyOS" target="_blank" rel="noopener">Open on Spotify ↗</a></div></div></section>
+<section id="resume" class="page resume" hidden><div class="resume-header"><h1>RESUME.</h1><a class="pill" href="./assets/resume.pdf" download="Riya-Sharma-Resume.pdf">Download PDF ↓</a></div><object class="resume-pdf" data="./assets/resume.pdf" type="application/pdf"><p><a href="./assets/resume.pdf" target="_blank" rel="noopener">Open the resume PDF ↗</a></p></object></section>
+<section id="booking" class="page booking" hidden><div class="simple-center"><h1>LET'S TALK.</h1><p>Booking isn't connected yet.</p><button data-go="home" class="pill">Back to the portfolio</button></div></section>
+</main>
+<button id="audio-toggle" class="audio-toggle" aria-pressed="false" aria-label="Enable ambient sound"><span class="equalizer"><i></i><i></i><i></i></span><span id="audio-label">Sound off</span></button>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="explore-cursor" class="explore-cursor" aria-hidden="true">Explore ↗</div>
+<dialog id="film-modal" class="film-modal"><button id="film-close" class="close-film" aria-label="Close video">✕</button><div id="film-content"></div></dialog>
+<audio id="ambient" loop preload="none" src="./assets/ambient.mp3"></audio>
+</body>
+</html>
