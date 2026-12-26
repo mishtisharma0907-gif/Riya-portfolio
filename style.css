@@ -85,9 +85,3 @@
  .gallery-caption{margin-top:80px}
 }
 @media(prefers-reduced-motion:reduce){.project-card,.project-card.revealed{transform:none;opacity:1}}
-
-/* Clip the opened housing to its metal frame, excluding the baked-in pink
-   strip and other crates below the bottom rail of the Figma reference. */
-.opened .container-interior{
- clip-path:polygon(8px 0px,703px 0px,703px 309px,678px 309px,678px 306px,37px 306px,37px 309px,8px 309px);
-}

@@ -49,36 +49,6 @@ window.ContainerGeometry=(()=>{
     ctx.putImageData(image,0,0);
     return {cv,ctx,image};
   }
-  // Runtime chroma mask for the grayscale metal extracted from the pink Figma
-  // scene. Never carry pink background pixels with a moving container.
-  function cleanPink(cv){
-    const ctx=cv.getContext('2d',{willReadFrequently:true}), im=ctx.getImageData(0,0,cv.width,cv.height), a=im.data;
-    for(let j=0;j<a.length;j+=4){
-      const r=a[j],g=a[j+1],b=a[j+2],pink=Math.max(0,r-g);
-      if(pink<=8)continue;
-      // Pink source ranges from pale (#ffbdd3) to hot pink; all container
-      // metal is nearly neutral. Soften only the antialiased edge.
-      const coverage=1-smooth((pink-8)/30);
-      a[j+3]=Math.round(a[j+3]*coverage);
-      if(coverage>0){
-        const gray=Math.min(255,Math.round((g+b)/2));
-        a[j]=a[j+1]=a[j+2]=gray;
-      }
-    }
-    ctx.putImageData(im,0,0);
-  }
-  function maskSprite(source,c){
-    const sprite=document.createElement('canvas');sprite.width=c.w;sprite.height=c.h;
-    const ctx=sprite.getContext('2d'),im=ctx.createImageData(c.w,c.h);
-    for(let y=0;y<c.h;y++){
-      const i=((c.y+y)*source.w+c.x)*4;
-      im.data.set(source.pixels.subarray(i,i+c.w*4),y*c.w*4);
-    }
-    ctx.putImageData(im,0,0);cleanPink(sprite);
-    c.el.style.backgroundImage='none';
-    Object.assign(sprite.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});
-    c.el.prepend(sprite);
-  }
   // The original Figma export has an instruction pill covering the bottom-left
   // corner of About Me. Restore the occluded metal in its physical face planes.
   function repairAbout(source,c){
@@ -150,7 +120,7 @@ window.ContainerGeometry=(()=>{
       const a=smooth((gy-789)/3)*smooth((694-gx)/4);
       for(let k=0;k<3;k++)base.data[j+k]=lerp(base.data[j+k],pixel[k],a);
     }
-    sx.putImageData(base,0,0);cleanPink(sprite);
+    sx.putImageData(base,0,0);
     c.el.style.backgroundImage='none';
     c.el.style.clipPath='polygon('+outline.map(([x,y])=>((x-c.x)/c.w*100)+'% '+((y-c.y)/c.h*100)+'%').join(',')+')';
     Object.assign(sprite.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});
@@ -211,7 +181,7 @@ window.ContainerGeometry=(()=>{
       cv.className='projected-door';cv.width=doorW;cv.height=doorH;
       // Width/height assignments clear the canvas, so use the original rectified texture.
       const rendered=texture(source,quad,doorW,doorH).cv;
-      cv.getContext('2d').drawImage(rendered,0,0);cleanPink(cv);
+      cv.getContext('2d').drawImage(rendered,0,0);
       cv.setAttribute('aria-hidden','true');
       host.replaceChildren(cv);host.classList.add('geometry-ready');
       return {host,cv};
@@ -242,7 +212,7 @@ window.ContainerGeometry=(()=>{
   async function init(crates){
     try{
       const [entrance,doors]=await Promise.all([raster('./entrance.webp'),raster('./open-light.webp')]);
-      for(const c of crates){if(c.id==="about")repairAbout(entrance,c);else maskSprite(entrance,c);attachLabel(entrance,c);}
+      for(const c of crates){if(c.id==="about")repairAbout(entrance,c);attachLabel(entrance,c);}
       createDoors(doors);
     }catch(error){console.warn('Reference textures could not be prepared',error)}
   }
