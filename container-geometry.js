@@ -49,8 +49,91 @@ window.ContainerGeometry=(()=>{
     ctx.putImageData(image,0,0);
     return {cv,ctx,image};
   }
+  // The original Figma export has an instruction pill covering the bottom-left
+  // corner of About Me. Restore the occluded metal in its physical face planes.
+  function repairAbout(source,c){
+    const outline=[[632,681],[849,698],[896,742],[866,832],[641,818],[603,765]];
+    const front=[[670,725],[896,742],[866,832],[641,818]];
+    const side=[[632,681],[670,725],[641,818],[603,765]];
+    // Rebuild a clean cropped sprite. Both repair planes reuse the real metal texture.
+    const sprite=document.createElement('canvas');
+    sprite.width=c.w;sprite.height=c.h;
+    const sx=sprite.getContext('2d');
+    const base=sx.createImageData(c.w,c.h);
+    for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++){
+      const from=((c.y+y)*source.w+c.x+x)*4,to=(y*c.w+x)*4;
+      base.data.set(source.pixels.subarray(from,from+4),to);
+    }
+    sx.putImageData(base,0,0);
+    const inPoly=(x,y,q)=>{
+      let sign=0;
+      for(let i=0;i<q.length;i++){
+        const a=q[i],b=q[(i+1)%q.length];
+        const cross=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+        if(Math.abs(cross)<1e-5)continue;
+        const z=Math.sign(cross);if(sign&&sign!==z)return false;sign=z;
+      }return true;
+    };
+    // Inverse homography maps each missing screen pixel to its original plane.
+    const inverse=(H,x,y)=>{
+      const [a,b,c,d,e,f,g,h]=H,A=a-x*g,B=b-x*h,C=x-c,D=d-y*g,E=e-y*h,F=y-f;
+      const det=A*E-B*D;return [(C*E-B*F)/det,(A*F-C*D)/det];
+    };
+    const read=(source,x,y)=>{
+      x=clamp(x,0,source.w-2);y=clamp(y,0,source.h-2);
+      let l=Math.floor(x),t=Math.floor(y),fx=x-l,fy=y-t,j=(t*source.w+l)*4,s=source.pixels;
+      return [0,1,2].map(i=>lerp(lerp(s[j+i],s[j+4+i],fx),lerp(s[j+source.w*4+i],s[j+source.w*4+4+i],fx),fy));
+    };
+    const at=(H,u,v)=>{
+      const [a,b,c,d,e,f,g,h]=H,div=g*u+h*v+1;return [(a*u+b*v+c)/div,(d*u+e*v+f)/div];
+    };
+    const HF=homography(front),HS=homography(side);
+    // Estimate the horizontal rib repeat using clean lower-face material.
+    let shift=.28,best=Infinity;
+    for(let n=110;n<=154;n++){
+      const du=n/440;let err=0,count=0;
+      for(let v=.55;v<.91;v+=.04)for(let u=.29;u<.57;u+=.009){
+        const a=read(source,...at(HF,u,v)),b=read(source,...at(HF,u+du,v));
+        for(let k=0;k<3;k++)err+=(a[k]-b[k])**2;count++;
+      }
+      if(err/count<best){best=err/count;shift=du;}
+    }
+    for(let y=0;y<c.h;y++)for(let x=0;x<c.w;x++){
+      const gx=c.x+x+.5,gy=c.y+y+.5;
+      if(!inPoly(gx,gy,outline)||gy<789||gx>694)continue;
+      const j=(y*c.w+x)*4;
+      const H=inPoly(gx,gy,front)?HF:HS,[u,v]=inverse(H,gx,gy);
+      let pixel;
+      if(H===HF){
+        // Translate parallel to the corrugations, retaining the actual bottom rail.
+        pixel=read(source,...at(HF,clamp(u+shift,.10,.88),clamp(v,0,1)));
+        // The left corner upright should share the same shading as the undamaged upper upright.
+        if(u<.045&&v<.93){
+          const upright=read(source,...at(HF,clamp(u,0,.045),.47));
+          const mix=smooth((.045-u)/.045)*.9;
+          pixel=pixel.map((val,k)=>lerp(val,upright[k],mix));
+        }
+      }else{
+        // Mirror the intact upper section to recover the shaded end frame at the bottom.
+        pixel=read(source,...at(HS,clamp(u,0,1),clamp(1-v,.02,.42)));
+      }
+      const a=smooth((gy-789)/3)*smooth((694-gx)/4);
+      for(let k=0;k<3;k++)base.data[j+k]=lerp(base.data[j+k],pixel[k],a);
+    }
+    sx.putImageData(base,0,0);
+    c.el.style.backgroundImage='none';
+    c.el.style.clipPath='polygon('+outline.map(([x,y])=>((x-c.x)/c.w*100)+'% '+((y-c.y)/c.h*100)+'%').join(',')+')';
+    Object.assign(sprite.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});
+    c.el.prepend(sprite);
+  }
   function attachLabel(source,c){
-    const quad=faces[c.id],w=440,h=168,{cv,ctx,image}=texture(source,quad,w,h);
+    const quad=faces[c.id];
+    // Use a common physical pixel density for every face. This normalizes the
+    // apparent weight/size despite differences in the perspective of each box.
+    const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    const w=Math.round(dist(quad[0],quad[1])+dist(quad[3],quad[2]));
+    const h=Math.round(dist(quad[0],quad[3])+dist(quad[1],quad[2]));
+    const {cv,ctx,image}=texture(source,quad,w,h);
     const data=image.data,patch=ctx.createImageData(w,h),out=patch.data;
     // The old type is printed within the upper strip. Remove its dark ink by
     // sampling the same rib below the letters, keeping the original highlights.
@@ -73,11 +156,21 @@ window.ContainerGeometry=(()=>{
     ctx.clearRect(0,0,w,h);ctx.putImageData(patch,0,0);
     // Type is authored in a flat face plane, then projected through all four
     // corners. Its baseline and vertical stems therefore follow the container.
-    ctx.fillStyle='#080808';ctx.textBaseline='top';ctx.font='italic 800 29px Arial, sans-serif';
-    ctx.fillText(c.label.toUpperCase(),w*.065,h*.13,w*.82);
     cv.className='surface-label';cv.setAttribute('aria-hidden','true');
     cv.style.width=w+'px';cv.style.height=h+'px';
-    project(cv,quad.map(([x,y])=>[x-c.x,y-c.y]),w,h);c.el.append(cv);
+    const localQuad=quad.map(([x,y])=>[x-c.x,y-c.y]);
+    project(cv,localQuad,w,h);c.el.append(cv);
+    // The actual label is vector text, not pixels baked into the texture.
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('class','surface-label surface-type');
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-hidden','true');
+    Object.assign(svg.style,{width:w+'px',height:h+'px',zIndex:'2',overflow:'visible'});
+    const text=document.createElementNS(ns,'text');
+    text.setAttribute('x',String(w*.065));text.setAttribute('y',String(h*.13+23));
+    text.setAttribute('fill','#080808');text.setAttribute('font-family','Inter, Arial, sans-serif');
+    text.setAttribute('font-size','29');text.setAttribute('font-weight','700');text.setAttribute('font-style','italic');
+    text.textContent=c.label.toUpperCase();svg.append(text);
+    project(svg,localQuad,w,h);c.el.append(svg);
   }
   const doorW=460,doorH=540;
   let panels=[];
@@ -119,7 +212,7 @@ window.ContainerGeometry=(()=>{
   async function init(crates){
     try{
       const [entrance,doors]=await Promise.all([raster('./entrance.webp'),raster('./open-light.webp')]);
-      for(const c of crates)attachLabel(entrance,c);
+      for(const c of crates){if(c.id==="about")repairAbout(entrance,c);attachLabel(entrance,c);}
       createDoors(doors);
     }catch(error){console.warn('Reference textures could not be prepared',error)}
   }

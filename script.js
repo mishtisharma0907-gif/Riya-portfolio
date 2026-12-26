@@ -24,6 +24,8 @@ const crates=[
 ];
 let selected=null, busy=false,current="home",fromContainer=null,craneX=622,craneY=340,grip=0,armWidth=158,oldScroll=0,toastTimer,routeToken=0,soundEnabled=false,videoSound=false,context=null;
 let selectionTransform={x:0,y:0,s:1,r:0};
+let stageWidth=1244,PRESENT_X=622;const PRESENT_Y=235;
+const layoutX=c=>c.x+(stageWidth-1244)*c.x/(1244-c.w);
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(10,ms):ms));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -31,12 +33,27 @@ function animate(ms,fn,easing=ease){if(reduce){fn(1);return Promise.resolve()}re
 function positionCrane(x,y,g=grip,w=armWidth){craneX=x;craneY=y;grip=g;armWidth=w;crane.style.left=x+"px";crane.style.setProperty("--drop",y+"px");crane.style.setProperty("--grip",g+"deg");crane.style.setProperty("--arm-width",w+"px")}
 function moveCrane(x,y,g,ms,w=armWidth){const xx=craneX,yy=craneY,gg=grip,ww=armWidth;return animate(ms,t=>positionCrane(lerp(xx,x,t),lerp(yy,y,t),lerp(gg,g,t),lerp(ww,w,t)))}
 function transformCrate(c,x,y,s=1,r=0){selectionTransform={x,y,s,r};c.el.style.transform="translate("+x+"px,"+y+"px) scale("+s+") rotate("+r+"deg)"}
-function resize(){let scale=Math.min(innerWidth/1244,innerHeight/844);if(innerWidth<=700)scale=Math.min(innerWidth/1244,(innerHeight-140)/844);document.documentElement.style.setProperty("--stage-scale",Math.max(.15,scale));document.documentElement.style.setProperty("--stage-height",Math.max(.15,scale)*844+"px")}
+function resize(){
+ let scale=Math.min(innerWidth/1244,innerHeight/844);
+ if(innerWidth<=700)scale=Math.min(innerWidth/1244,(innerHeight-140)/844);
+ scale=Math.max(.15,scale);
+ // Keep the artwork's aspect ratio; widen the stage instead of stretching the crates.
+ // While a crate is held, preserve the animation's coordinate system until it returns.
+ if(!selected&&!busy){
+  stageWidth=innerWidth<=700?1244:Math.max(1244,innerWidth/scale);
+  PRESENT_X=stageWidth/2;
+  document.documentElement.style.setProperty("--scene-width",stageWidth+"px");
+  for(const c of crates)if(c.el)c.el.style.left=layoutX(c)+"px";
+  positionCrane(PRESENT_X,340,0,158);
+ }
+ document.documentElement.style.setProperty("--stage-scale",scale);
+ document.documentElement.style.setProperty("--stage-height",scale*844+"px");
+}
 addEventListener("resize",resize);resize();
 const mobile=document.createElement("div");mobile.className="mobile-picker";$(".home").append(mobile);
 for(const c of crates){
  const el=document.createElement("button");el.type="button";el.className="cargo";el.setAttribute("aria-label","Pick "+c.label+" container");el.dataset.crate=c.id;
- Object.assign(el.style,{left:c.x+"px",top:c.y+"px",width:c.w+"px",height:c.h+"px",backgroundPosition:-c.x+"px "+-c.y+"px",clipPath:"polygon("+c.shape+")"});
+ Object.assign(el.style,{left:layoutX(c)+"px",top:c.y+"px",width:c.w+"px",height:c.h+"px",backgroundPosition:-c.x+"px "+-c.y+"px",clipPath:"polygon("+c.shape+")"});
  cargo.append(el);c.el=el;el.addEventListener("click",()=>pick(c.id));const b=document.createElement("button");b.textContent=c.label+" ↗";b.addEventListener("click",()=>pick(c.id));mobile.append(b);
 }
 const texturesReady=ContainerGeometry.init(crates);
@@ -54,10 +71,9 @@ function sfx(kind){
 }
 function fillPreview(id){let q=sections[id];opened.classList.toggle("is-dark",q.dark===true);let p=$("#preview-content");p.replaceChildren();let h=document.createElement("h2");h.textContent=q.title;p.append(h);if(q.subtitle){let sub=document.createElement(id==="welcome"?"h2":"p");sub.textContent=q.subtitle;p.append(sub)}let ex=document.createElement("button");ex.innerHTML="EXPLORE <span aria-hidden='true'>↗</span>";ex.addEventListener("click",()=>enter(id));p.append(ex);mobileExplore.textContent="Explore "+crates.find(c=>c.id===id).label+" ↗";mobileExplore.hidden=true}
 const mobileExplore=document.createElement("button");mobileExplore.className="mobile-explore";mobileExplore.hidden=true;mobileExplore.onclick=()=>selected&&enter(selected.id);$(".home").append(mobileExplore);
-positionCrane(622,340,0);
-const PRESENT_X=622,PRESENT_Y=235;
+positionCrane(PRESENT_X,340,0);
 const smooth=ContainerGeometry.smooth;
-function grabGeometry(c){return {center:c.x+c.w/2,y:c.y-29,w:c.w/2-8}}
+function grabGeometry(c){return {center:layoutX(c)+c.w/2,y:c.y-29,w:c.w/2-8}}
 function setPresentation(scale,top,opacity=1){opened.style.transform="translateY("+(top-225)+"px) scale("+scale+")";opened.style.opacity=String(opacity)}
 function setPreviewVisible(value){$("#preview-content").style.opacity=String(value);const button=$("#preview-content button");if(button)button.disabled=value<.99}
 function setOpenProgress(t){ContainerGeometry.setDoors(t);setPreviewVisible(smooth((t-.25)/.75))}
@@ -149,7 +165,7 @@ async function restore(leave=true){
   const up=smooth(r/.66),travel=smooth((r-.33)/.67);
   positionCrane(lerp(g.center,PRESENT_X,travel),lerp(g.y,340,up),0,lerp(g.w+15,158,up));
  },t=>t);
- crane.style.zIndex="";selected=null;busy=false;setStatus("Pick a container");setCratesDisabled(false);
+ crane.style.zIndex="";selected=null;busy=false;resize();setStatus("Pick a container");setCratesDisabled(false);
 }
 returnBox.addEventListener("click",()=>restore());
 function updateNav(id){$$(".nav button").forEach(b=>{if(b.dataset.go===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
@@ -192,7 +208,7 @@ CFG.projects.forEach((p,i)=>{let el=document.createElement("button");el.type="bu
 function updateCycle(){let p=CFG.projects[cycleIndex++%CFG.projects.length];if(!p)return;cycle.replaceChildren();if(p.image){let im=new Image();im.src=p.image;im.alt=p.title;cycle.append(im)}else{let span=document.createElement("span");span.textContent=p.category;span.style.padding="9px";span.style.textAlign="center";cycle.append(span)}}
 function refreshWork(){updateCycle();$$(".project-card").forEach(c=>c.classList.remove("revealed"));revealCards()}
 setInterval(()=>{if(current==="work")updateCycle()},1700);
-function revealCards(){if(current!=="work")return;$$(".project-card").forEach((el,i)=>{let r=el.getBoundingClientRect();if(r.top<innerHeight*.95)el.classList.add("revealed");if(!reduce&&el.classList.contains("revealed")){let px=Math.max(-35,Math.min(35,(innerHeight/2-r.top)*.035*(i%2?1:-1)));el.style.setProperty("--parallax",px+"px")}})}
+function revealCards(){if(current!=="work")return;$$(".project-card").forEach((el,i)=>{let r=el.getBoundingClientRect();if(r.top<innerHeight*.95)el.classList.add("revealed");if(!reduce&&el.classList.contains("revealed")){let px=Math.max(-18,Math.min(18,(innerHeight/2-r.top)*.022*(i%2?1:-1)));el.style.setProperty("--parallax",px+"px")}})}
 let scrollTick=false;addEventListener("scroll",()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{revealCards();scrollTick=false})}},{passive:true});
 addEventListener("pointermove",e=>{let c=$("#explore-cursor");c.style.left=e.clientX+"px";c.style.top=e.clientY+"px"});
 // About page cursor images are real photos supplied by Riya. They remain private in this preview.
@@ -212,16 +228,48 @@ function setupSpotify(){if($("#spotify-player iframe"))return;try{let url=new UR
 const audio=$("#ambient"),toggle=$("#audio-toggle");audio.volume=.25;toggle.addEventListener("click",async()=>{soundEnabled=!soundEnabled;toggle.setAttribute("aria-pressed",String(soundEnabled));$("#audio-label").textContent=soundEnabled?"Sound on":"Sound off";toggle.setAttribute("aria-label",soundEnabled?"Disable ambient sound":"Enable ambient sound");if(soundEnabled){try{await audio.play()}catch(e){notify("Ambient audio couldn't play. Interaction sounds are enabled.")}sfx("click")}else audio.pause()});
 // The heavy hero word is drawn from the geometry of Riya's Figma lettering,
 // so its narrow counters and edge-to-edge silhouette match the reference.
-function drawPortfolioWord(host,color){
- const cv=document.createElement("canvas");cv.width=2488;cv.height=328;cv.setAttribute("aria-hidden","true");const g=cv.getContext("2d");g.scale(2,2);g.fillStyle=color;
+// Outlined lettering based on Riya's original Figma title shapes.
+// SVG paths stay sharp at any display size or pixel density.
+const svgNS="http://www.w3.org/2000/svg";
+function vectorWord(host,viewBox,parts,color,stretch=false,label=""){
+ const svg=document.createElementNS(svgNS,"svg");
+ svg.setAttribute("viewBox",viewBox);svg.setAttribute("preserveAspectRatio",stretch?"none":"xMidYMid meet");
+ svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");svg.style.color=color;
+ for(const [d,x,y=0] of parts){
+  const p=document.createElementNS(svgNS,"path");p.setAttribute("d",d);
+  p.setAttribute("transform","translate("+x+" "+y+")");p.setAttribute("fill","currentColor");p.setAttribute("fill-rule","evenodd");svg.append(p);
+ }
+ if(label)host.setAttribute("aria-label",label);
+ host.replaceChildren(svg);
+}
+function drawPortfolioWord(host,color,stretch){
  const P="M0 4H88Q140 4 140 58Q140 114 88 114H63V159H0ZM60 55V66H77Q86 66 86 60.5Q86 55 77 55Z";
  const O="M73 0Q147 0 147 70V93Q147 161 73 161Q0 161 0 93V70Q0 0 73 0ZM67 57V106Q67 113 73 113Q79 113 79 106V57Q79 49 73 49Q67 49 67 57Z";
  const R="M0 4H87Q139 4 139 53Q139 92 114 103L141 159H73L58 115V159H0ZM57 53V64H75Q83 64 83 58.5Q83 53 75 53Z";
  const T="M0 4H144V64H104V159H40V64H0Z";
  const F="M0 4H122V59H65V75H110V119H65V159H0Z";
  const L="M0 4H64V100H124V159H0Z";const I="M0 4H64V159H0Z";
- [[P,0],[O,148],[R,303],[T,449],[F,601],[O,731],[L,886],[I,1018],[O,1090]].forEach(([p,x])=>{g.save();g.translate(x,0);g.fill(new Path2D(p),"evenodd");g.restore()});
- host.replaceChildren(cv);
+ vectorWord(host,"0 0 1244 164",[[P,0],[O,148],[R,303],[T,449],[F,601],[O,731],[L,886],[I,1018],[O,1090]],color,stretch);
 }
-drawPortfolioWord($(".hero-title"),"#fe79ab");drawPortfolioWord($(".gallery-word"),"#febdd3");
+const glyphs={
+ R:[94,"M0 0H55C78 0 92 12 92 34C92 51 85 58 76 64L94 100H48L39 73V100H0ZM38 33V40H49Q55 40 55 36.5Q55 33 49 33Z"],
+ I:[41,"M0 0H41V100H0Z"],
+ Y:[94,"M0 0H42L48 44L55 0H94L68 73V100H27V73Z"],
+ A:[105,"M26 0H80L105 100H63L61 88H43L41 100H0ZM49 39L47 51H57L55 39Z"],
+ S:[95,"M95 5L90 42Q66 36 53 37Q47 37 47 39Q47 41 55 42C79 45 95 53 95 72C95 93 77 102 48 102Q21 102 0 96L5 58Q24 67 43 65Q50 65 49 62Q47 60 39 59C15 55 0 45 0 28C0 7 19 -2 48 -2Q73 -2 95 5Z"],
+ H:[95,"M0 0H42V29H53V0H95V100H53V69H42V100H0Z"],
+ M:[119,"M0 0H51L60 35L69 0H119V100H80L80 52L69 100H50L39 52V100H0Z"],
+ W:[128,"M0 0H39L44 65L52 0H81L87 65L91 0H128L115 100H75L65 75L53 100H14Z"],
+ O:[98,"M49 -1C82 -1 98 17 98 48V54C98 85 83 101 49 101C16 101 0 85 0 54V48C0 17 16 -1 49 -1ZM45 33V67Q45 71 49 71Q53 71 53 67V33Q53 29 49 29Q45 29 45 33Z"],
+ K:[96,"M0 0H42V40L56 0H94L73 47L96 100H56L42 61V100H0Z"]
+};
+function outlinedTitle(host,word){
+ let x=0,parts=[];for(const l of word){if(l===" "){x+=31;continue;}const [w,d]=glyphs[l];parts.push([d,x,2]);x+=w+4;}
+ vectorWord(host,"0 0 "+(x-4)+" 104",parts,"var(--hot)",true,word);
+}
+drawPortfolioWord($(".hero-title"),"var(--hot)",true);
+drawPortfolioWord($(".gallery-word"),"var(--pink)",true);
+outlinedTitle($(".about-center h1"),"RIYA SHARMA");
+outlinedTitle($(".my-work-title>span:first-child"),"MY");
+outlinedTitle($(".my-work-title>span:last-child"),"WORK");
 route(location.hash.slice(1)||"home");
