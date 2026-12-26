@@ -36,7 +36,7 @@ films: [
   }
 ],
 
-  ],
+
   // LET’S TALK — professional profile links or booking link
   contact: { linkedin: "", behance: "", instagram: "", booking: "" },
   spotify: "https://open.spotify.com/playlist/6wJHiX2Xa1OzEKY15sfyOS",
