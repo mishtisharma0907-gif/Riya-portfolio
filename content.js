@@ -1,7 +1,7 @@
 // RIYA'S PORTFOLIO — YOUR CONTENT EDITOR
 // Change the values inside quotation marks. Keep commas, braces and brackets.
 // The website's design and animation live in other files; leave them alone.
-// Upload images into assets/projects/ and videos/posters into assets/films/.
+// Upload project images, videos and posters at the repository root.
 // Use exact relative filenames, including the extension and capitalization.
 // Add a project by duplicating a full { ... } entry. Remove by deleting its entry.
 // Set an empty string "" for a link you aren't ready to share.
@@ -28,17 +28,17 @@ window.PORTFOLIO = {
   game: "https://playpaperworld.netlify.app/",
   // ABOUT — approved public images only. Remove any entry you do not want visible.
   photos: [
-    "./assets/photos/01.webp",
-    "./assets/photos/02.webp",
-    "./assets/photos/03.webp",
-    "./assets/photos/04.webp",
-    "./assets/photos/05.webp",
-    "./assets/photos/06.webp",
-    "./assets/photos/07.webp",
-    "./assets/photos/08.webp",
-    "./assets/photos/09.webp",
-    "./assets/photos/10.webp",
-    "./assets/photos/11.webp",
-    "./assets/photos/12.webp"
+    "./01.webp",
+    "./02.webp",
+    "./03.webp",
+    "./04.webp",
+    "./05.webp",
+    "./06.webp",
+    "./07.webp",
+    "./08.webp",
+    "./09.webp",
+    "./10.webp",
+    "./11.webp",
+    "./12.webp"
   ]
 };

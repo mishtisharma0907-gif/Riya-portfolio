@@ -118,7 +118,7 @@ window.ContainerGeometry=(()=>{
   }
   async function init(crates){
     try{
-      const [entrance,doors]=await Promise.all([raster('./assets/entrance.webp'),raster('./assets/open-light.webp')]);
+      const [entrance,doors]=await Promise.all([raster('./entrance.webp'),raster('./open-light.webp')]);
       for(const c of crates)attachLabel(entrance,c);
       createDoors(doors);
     }catch(error){console.warn('Reference textures could not be prepared',error)}
