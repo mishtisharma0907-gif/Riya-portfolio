@@ -17,10 +17,25 @@ window.PORTFOLIO = {
     { title: "Visual explorations", category: "Typography & art direction", image: "", url: "" }
   ],
   // MULTIMEDIA — MP4 video and optional preview image
-  films: [
-    { title: "Motion graphics", video: "", poster: "" },
-    { title: "Visual storytelling", video: "", poster: "" },
-    { title: "Video editing", video: "", poster: "" }
+  
+films: [
+  {
+    title: "Motion graphics",
+    video: "./WhatsApp Video 2026-12-13 at 19.42.43.mp4",
+    poster: "./Frame 24 (9).png"
+  },
+  {
+    title: "Visual storytelling",
+    video: "",
+    poster: ""
+  },
+  {
+    title: "Video editing",
+    video: "",
+    poster: ""
+  }
+],
+
   ],
   // LET’S TALK — professional profile links or booking link
   contact: { linkedin: "", behance: "", instagram: "", booking: "" },
