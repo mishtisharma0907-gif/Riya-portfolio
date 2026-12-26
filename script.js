@@ -14,25 +14,34 @@ const sections={
 };
 // Bounds and face outlines match the supplied perspective artwork.
 const crates=[
- {id:"game", label:"Game",x:13,y:636,w:275,h:208,shape:"4% 13%,35% 0%,99% 45%,96% 79%,76% 100%,0 56%"},
- {id:"work",label:"My work",x:244,y:551,w:274,h:176,shape:"0 50%,10% 37%,88% 0%,100% 48%,16% 100%,10% 97%"},
- {id:"welcome",label:"Portfolio",x:530,y:500,w:240,h:158,shape:"0 28%,72% 0%,100% 14%,99% 70%,29% 100%,0 77%"},
- {id:"playlist",label:"Playlist",x:789,y:526,w:277,h:212,shape:"4% 17%,32% 0%,99% 43%,95% 85%,78% 100%,0 55%"},
- {id:"multimedia",label:"Multimedia",x:302,y:680,w:271,h:164,shape:"0 49%,15% 20%,85% 0%,100% 42%,90% 68%,89% 67%,89% 90%,74% 100%,13% 98%"},
- {id:"about",label:"About me",x:603,y:676,w:294,h:157,shape:"10% 3%,83% 14%,100% 42%,93% 100%,29% 100%,29% 74%,10% 74%,0 61%,0 53%"},
- {id:"resume",label:"Resume",x:918,y:697,w:272,h:147,shape:"0 41%,83% 0%,94% 3%,100% 66%,6% 100%"}
+ {id:"game", label:"Game",x:13,y:636,w:275,h:208,outline:[[24,667],[108,636],[287,725],[276,818],[213,844],[14,754]]},
+ {id:"work",label:"My work",x:244,y:551,w:274,h:176,outline:[[244,641],[270,615],[486,551],[517,637],[299,724],[272,726]]},
+ {id:"welcome",label:"Portfolio",x:530,y:500,w:240,h:158,outline:[[530,542],[700,500],[769,525],[769,610],[591,658],[530,620]]},
+ {id:"playlist",label:"Playlist",x:789,y:526,w:277,h:212,outline:[[800,553],[870,526],[1064,616],[1051,712],[1000,738],[789,645]]},
+ {id:"multimedia",label:"Multimedia",x:302,y:680,w:271,h:164,outline:[[302,762],[347,715],[535,680],[573,752],[548,788],[545,805],[341,844]]},
+ {id:"about",label:"About me",x:603,y:676,w:294,h:157,outline:[[632,681],[849,698],[896,742],[866,832],[641,818],[603,765]]},
+ {id:"resume",label:"Resume",x:918,y:697,w:272,h:147,outline:[[918,757],[1133,697],[1170,703],[1189,792],[938,844]]}
 ];
 let selected=null, busy=false,current="home",fromContainer=null,craneX=622,craneY=340,grip=0,armWidth=158,oldScroll=0,toastTimer,routeToken=0,soundEnabled=false,videoSound=false,context=null;
 let selectionTransform={x:0,y:0,s:1,r:0};
-let stageWidth=1244,PRESENT_X=622;const PRESENT_Y=235;
-const layoutX=c=>c.x+(stageWidth-1244)*c.x/(1244-c.w);
+let stageWidth=1244,PRESENT_X=622,crateScale=1;const PRESENT_Y=235;
+// Enlarge gently relative to Figma's original scene on wider displays.
+// Anchor the bottom edge at the original height and distribute the row across
+// the available width. Animation uses the same geometry as the resting crate.
+const layoutX=c=>c.x/(1244-c.w)*(stageWidth-c.w*crateScale);
+const layoutY=c=>c.y+c.h*(1-crateScale);
+function placeCrate(c){
+ c.el.style.left=(layoutX(c)+(crateScale-1)*c.w/2)+"px";
+ c.el.style.top=layoutY(c)+"px";
+ c.el.style.transform="scale("+crateScale+")";
+}
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(10,ms):ms));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 function animate(ms,fn,easing=ease){if(reduce){fn(1);return Promise.resolve()}return new Promise(resolve=>{let begin;function step(now){if(begin===undefined)begin=now;let t=Math.min(1,(now-begin)/ms);fn(easing(t),t);if(t<1)requestAnimationFrame(step);else resolve()}requestAnimationFrame(step)})}
 function positionCrane(x,y,g=grip,w=armWidth){craneX=x;craneY=y;grip=g;armWidth=w;crane.style.left=x+"px";crane.style.setProperty("--drop",y+"px");crane.style.setProperty("--grip",g+"deg");crane.style.setProperty("--arm-width",w+"px")}
 function moveCrane(x,y,g,ms,w=armWidth){const xx=craneX,yy=craneY,gg=grip,ww=armWidth;return animate(ms,t=>positionCrane(lerp(xx,x,t),lerp(yy,y,t),lerp(gg,g,t),lerp(ww,w,t)))}
-function transformCrate(c,x,y,s=1,r=0){selectionTransform={x,y,s,r};c.el.style.transform="translate("+x+"px,"+y+"px) scale("+s+") rotate("+r+"deg)"}
+function transformCrate(c,x,y,s=1,r=0){selectionTransform={x,y,s,r};c.el.style.transform="translate("+x+"px,"+y+"px) scale("+s*crateScale+") rotate("+r+"deg)"}
 function resize(){
  let scale=Math.min(innerWidth/1244,innerHeight/844);
  if(innerWidth<=700)scale=Math.min(innerWidth/1244,(innerHeight-140)/844);
@@ -42,8 +51,9 @@ function resize(){
  if(!selected&&!busy){
   stageWidth=innerWidth<=700?1244:Math.max(1244,innerWidth/scale);
   PRESENT_X=stageWidth/2;
+  crateScale=innerWidth<=700?1:1.025+Math.min(.115,Math.max(0,(stageWidth/1244-1)*.57));
   document.documentElement.style.setProperty("--scene-width",stageWidth+"px");
-  for(const c of crates)if(c.el)c.el.style.left=layoutX(c)+"px";
+  for(const c of crates)if(c.el)placeCrate(c);
   positionCrane(PRESENT_X,340,0,158);
  }
  document.documentElement.style.setProperty("--stage-scale",scale);
@@ -53,8 +63,8 @@ addEventListener("resize",resize);resize();
 const mobile=document.createElement("div");mobile.className="mobile-picker";$(".home").append(mobile);
 for(const c of crates){
  const el=document.createElement("button");el.type="button";el.className="cargo";el.setAttribute("aria-label","Pick "+c.label+" container");el.dataset.crate=c.id;
- Object.assign(el.style,{left:layoutX(c)+"px",top:c.y+"px",width:c.w+"px",height:c.h+"px",backgroundPosition:-c.x+"px "+-c.y+"px",clipPath:"polygon("+c.shape+")"});
- cargo.append(el);c.el=el;el.addEventListener("click",()=>pick(c.id));const b=document.createElement("button");b.textContent=c.label+" ↗";b.addEventListener("click",()=>pick(c.id));mobile.append(b);
+ Object.assign(el.style,{width:c.w+"px",height:c.h+"px",backgroundPosition:-c.x+"px "+-c.y+"px",clipPath:"polygon("+c.outline.map(([x,y])=>(x-c.x)+"px "+(y-c.y)+"px").join(",")+")"});
+ cargo.append(el);c.el=el;placeCrate(c);el.addEventListener("click",()=>pick(c.id));const b=document.createElement("button");b.textContent=c.label+" ↗";b.addEventListener("click",()=>pick(c.id));mobile.append(b);
 }
 const texturesReady=ContainerGeometry.init(crates);
 function setCratesDisabled(value){crates.forEach(c=>c.el.disabled=value);$$("button",mobile).forEach(b=>b.disabled=value)}
@@ -73,7 +83,7 @@ function fillPreview(id){let q=sections[id];opened.classList.toggle("is-dark",q.
 const mobileExplore=document.createElement("button");mobileExplore.className="mobile-explore";mobileExplore.hidden=true;mobileExplore.onclick=()=>selected&&enter(selected.id);$(".home").append(mobileExplore);
 positionCrane(PRESENT_X,340,0);
 const smooth=ContainerGeometry.smooth;
-function grabGeometry(c){return {center:layoutX(c)+c.w/2,y:c.y-29,w:c.w/2-8}}
+function grabGeometry(c){return {center:layoutX(c)+c.w*crateScale/2,y:layoutY(c)-29,w:c.w*crateScale/2-8}}
 function setPresentation(scale,top,opacity=1){opened.style.transform="translateY("+(top-225)+"px) scale("+scale+")";opened.style.opacity=String(opacity)}
 function setPreviewVisible(value){$("#preview-content").style.opacity=String(value);const button=$("#preview-content button");if(button)button.disabled=value<.99}
 function setOpenProgress(t){ContainerGeometry.setDoors(t);setPreviewVisible(smooth((t-.25)/.75))}
@@ -106,7 +116,7 @@ async function pick(id){
  // The perspective sprite and the closed frontal housing now overlap. The
  // housing is visible BEFORE the perspective sprite disappears: no empty frame.
  fillPreview(id);setOpenProgress(0);
- const startTop=c.y+dy,startScale=Math.max(.34,c.w/706*1.05);
+ const startTop=layoutY(c)+dy,startScale=Math.max(.34,c.w*crateScale/706*1.05);
  setPresentation(startScale,startTop,0);opened.hidden=false;crane.style.zIndex="9";
  let presenting=false;
  await animate(680,(_,r)=>{
@@ -132,7 +142,7 @@ async function restore(leave=true){
  if(busy||!selected)return;
  busy=true;setCratesDisabled(true);returnBox.hidden=true;mobileExplore.hidden=true;
  const c=selected,g=grabGeometry(c),dx=PRESENT_X-g.center,dy=PRESENT_Y-g.y;
- const startTop=c.y+dy,startScale=Math.max(.34,c.w/706*1.05);
+ const startTop=layoutY(c)+dy,startScale=Math.max(.34,c.w*crateScale/706*1.05);
  setStatus("Closing container…");sfx("door");
  if(!opened.hidden){
   await animate(510,t=>setOpenProgress(1-t));
@@ -160,7 +170,7 @@ async function restore(leave=true){
   transformCrate(c,dx*(1-travel),dy*(1-lower),1,Math.sin(r*Math.PI)*1.3);
  },t=>t);
  await moveCrane(g.center,g.y,0,260,g.w+15);sfx("click");
- c.el.classList.remove("selected");c.el.style.transform="";c.el.style.opacity="";
+ c.el.classList.remove("selected");placeCrate(c);c.el.style.opacity="";
  await animate(900,(_,r)=>{
   const up=smooth(r/.66),travel=smooth((r-.33)/.67);
   positionCrane(lerp(g.center,PRESENT_X,travel),lerp(g.y,340,up),0,lerp(g.w+15,158,up));
