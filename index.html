@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R14-RESPONSIVE"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R13-CLAW-CONTINUITY"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#febdd3"><title>Riya Sharma — Portfolio</title>
 <!-- RIYA-R9 — CONTENT EDITOR: projects, videos, links and photos -->
 <script>
@@ -268,136 +268,6 @@ body[data-page="booking"]{background:#fff;color:#111}
 @media(max-width:920px){.booking-panel{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.booking-info{grid-column:1/-1;border:0;border-bottom:1px solid #e9dce2}.booking-info .book-note{padding-top:0}.booking-info h1{font-size:40px}}
 @media(max-width:620px){.booking-shell{padding:145px 14px 90px;justify-content:flex-start}.booking-panel{grid-template-columns:1fr}.booking-panel>div{padding:22px 18px}.booking-calendar{border-right:0;border-bottom:1px solid #eee}.book-days button{max-width:46px;width:100%;justify-self:center}.book-slots{max-height:240px}.project-card:last-child:nth-child(n){grid-column:1/7}.project-preview-bar{flex-wrap:wrap;padding:10px}.project-preview-bar>div{flex:1 1 60%}.project-preview-bar .pill{order:3;font-size:12px}.project-preview-bar #project-close{order:2}.project-preview-help{font-size:11px}}
 
-
-/* R14: the original wide-screen artwork remains intact.
-   Compact portrait: physically redistribute the SAME seven masked containers,
-   rather than shrinking a desktop scene and adding seven duplicate buttons. */
-.stage{height:var(--scene-height,844px)}
-.stage.portrait-scene .hero-title{top:var(--portrait-hero-y,454px);height:var(--portrait-hero-height,164px)}
-.mobile-picker{display:none!important}
-.motion-controls{display:contents}
-.resume-open{display:none}
-@media(max-width:1100px) and (orientation:portrait){
- body[data-page="home"]{overflow:hidden}
- .home{position:fixed;inset:0;height:100dvh;min-height:0;overflow:hidden}
- .machine{position:absolute;top:var(--scene-top,74px);left:0;right:0;bottom:auto;width:100%;height:var(--stage-height);min-height:0;display:block}
- .stage{top:0;left:50%;transform:translateX(-50%) scale(var(--stage-scale));transform-origin:top center}
- .home:after{display:none}
- .instruction{bottom:0;font-size:var(--status-size,30px);padding:var(--status-pad-y,10px) var(--status-pad-x,20px)}
- .stage.portrait-scene .preview-content{gap:14px;top:88px}
- .stage.portrait-scene .preview-content h2{font-size:42px}
- .stage.portrait-scene .preview-content p{font-size:19px}
- .stage.portrait-scene .preview-content button{font-size:18px}
- .home .mobile-explore{position:fixed;z-index:105;left:50%;bottom:calc(62px + env(safe-area-inset-bottom,0px));margin:0;transform:translateX(-50%);display:block;min-height:46px;max-width:90vw;padding:12px 22px;border:1px solid #fff5;border-radius:999px;background:#080808;color:#fff;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 6px 20px #0003;touch-action:manipulation}
- .return-box,.audio-toggle{min-height:42px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
- .return-box{left:max(10px,env(safe-area-inset-left,0px))}
- .audio-toggle{right:max(10px,env(safe-area-inset-right,0px))}
- .work-gallery{padding:2vh 7vw 12vh}
- .gallery-cards{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;row-gap:clamp(48px,7vh,92px);padding-top:8vh}
- .project-card:nth-child(n){grid-column:1/11;margin-top:0;--tilt:-1deg}
- .project-card:nth-child(even){grid-column:3/13;--tilt:1deg}
- .project-card:last-child:nth-child(n){grid-column:2/12}
- .project-card .caption{font-size:13px;gap:5px 10px}
- .project-card .caption span{font-size:11px}
- .my-work-title{max-width:100%;gap:clamp(12px,2.5vw,32px)}
- .my-work-title>span{height:clamp(25px,6vw,75px)}
- .work-cycle{width:clamp(68px,17vw,170px)}
- .motion-controls{display:flex;position:relative;justify-content:space-between;align-items:center;gap:12px;padding:8px 5vw;isolation:isolate}
- .motion-controls .motion-label,.motion-controls .motion-sound{position:static;margin:0;top:auto;left:auto;right:auto;max-width:none;background:transparent}
- .motion-controls .motion-label{min-width:0;max-width:75%;line-height:1.4}
- .motion-controls .motion-sound{min-height:44px;flex-shrink:0;white-space:nowrap}
- .motion-scroll{display:none}
- .film-stack{width:min(86vw,780px);padding:5vh 0 12vh;gap:6vh}
- .film-card{--dx:0%!important}
- .film-modal{max-width:95vw;max-height:92dvh;margin:auto}
- .film-modal video{max-height:82dvh;object-fit:contain}
- .close-film,#project-close{min-width:44px;min-height:44px}
- .project-modal{width:96vw;height:88dvh;max-height:90dvh;max-width:96vw}
- .project-preview-bar{flex-wrap:wrap;padding:10px}
- .project-preview-bar>div{flex:1 1 60%;min-width:0}
- .project-preview-bar .pill{order:3;min-height:40px}
- .project-preview-help{font-size:11px}
- .game-layout,.playlist-layout{grid-template-columns:minmax(0,1fr);gap:30px;align-content:center;padding:140px 7vw 88px}
- .game-layout>*,.playlist-layout>*{min-width:0}
- .record{width:min(70vw,430px);justify-self:center}
- .game-showcase{min-height:0;width:100%}
- .game-showcase iframe{min-height:0}
- .resume-header{flex-wrap:wrap;justify-content:flex-start}
- .resume-open{display:inline-flex}
- .resume-pdf{width:100%;max-width:100%;height:70dvh}
- .booking-shell{padding:132px 5vw 90px}
- .booking-panel{grid-template-columns:minmax(0,1fr)}
- .booking-info{grid-column:1/-1;border-right:0;border-bottom:1px solid #eee}
- .booking-calendar{border-right:0;border-bottom:1px solid #eee}
- .booking-panel>div{padding:clamp(18px,4vw,30px)}
- .book-days button{min-width:0}
- .book-slots{max-height:300px}
-}
-@media(max-width:700px) and (orientation:portrait){
- .header{height:58px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
- .nav{top:59px;max-width:calc(100vw - 20px);width:max-content;gap:0;padding:3px 4px}
- .nav button{min-height:36px;font-size:clamp(11px,3.4vw,14px);padding:5px clamp(7px,2.5vw,12px)}
- .wordmark{font-size:13px;min-height:40px}
- .contact #talk{min-height:42px}
- .contact-menu{top:45px}
- .my-work-title{gap:clamp(8px,2.3vw,16px)}
- .my-work-title>span{height:clamp(24px,6.5vw,54px)}
- .work-intro{height:88svh}
- .gallery-cards{row-gap:52px;column-gap:8px}
- .project-card:nth-child(n){grid-column:1/12}
- .project-card:nth-child(even){grid-column:2/13}
- .project-card:last-child:nth-child(n){grid-column:1/13}
- .gallery-word{top:40vh}
- .work-gallery{padding-inline:5vw}
- .game-layout h1,.playlist-layout h1,.simple-center h1{font-size:clamp(36px,10vw,70px);overflow-wrap:anywhere}
- .resume{padding:132px 16px 80px}
- .resume-header{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
- .resume-header h1{width:100%}
- .resume-header .pill{margin:0;font-size:12px}
- .about-center p{max-width:100%;line-height:1.6}
- .about-bottom{bottom:auto;top:calc(100svh - 122px)}
- .about-more{padding:100px 7vw 80px}
- .page-footer{gap:12px;flex-wrap:wrap;padding:28px 14px 88px}
- .film-missing{padding:70px 20px}
- .film-missing h2{font-size:26px}
-}
-@media(max-width:1100px) and (orientation:landscape) and (max-height:600px){
- .header{height:48px;padding:0 12px;grid-template-columns:1fr auto 1fr}
- .wordmark{font-size:12px}
- .nav{position:static;transform:none;gap:0;padding:3px}
- .nav button{font-size:11px;padding:5px 7px;min-height:30px}
- .contact{width:auto}
- .contact #talk{padding:8px 10px;font-size:12px}
- .home{position:fixed;inset:0;height:100dvh;min-height:0;overflow:hidden}
- body[data-page="home"]{overflow:hidden}
- .machine{position:absolute;inset:0;width:100%;height:auto;min-height:0;display:grid;place-items:center}
- .stage{position:absolute;top:auto;left:auto;transform:scale(var(--stage-scale));transform-origin:center center}
- .home:after{display:none}
- .home .mobile-explore{position:fixed;z-index:105;left:50%;bottom:12px;margin:0;transform:translateX(-50%);display:block;min-height:42px}
- .contact-menu{top:38px}
- .instruction{font-size:var(--status-size,22px)}
- .work-intro,.motion-intro{height:100svh}
- .work-gallery{padding-top:12vh}
- .film-stack{width:min(70vw,660px)}
- .motion-controls{display:flex;align-items:center;justify-content:space-between;padding:4px 5vw;gap:12px}
- .motion-controls .motion-label,.motion-controls .motion-sound{position:static;max-width:none;background:transparent;margin:0;white-space:normal}
- .motion-scroll{display:none}
- .game-layout,.playlist-layout,.simple-center,.resume,.booking-shell{padding-top:75px}
- .film-modal video{max-height:83dvh}
-}
-/* Exceptionally short portrait windows can scroll rather than crushing tap targets. */
-@media(max-width:1100px) and (max-height:479px) and (orientation:portrait){
- body[data-page="home"]{overflow:auto}
- .home{position:relative;height:480px;min-height:480px}
-}
-@media(hover:none),(pointer:coarse){
- .cargo,.film-card,.project-card,.nav button,.contact button{touch-action:manipulation}
- .film-card:hover{transform:rotate(var(--tilt)) translateX(var(--dx)) rotateY(var(--ry,0deg))}
- .film-card.has-poster:after{content:"Explore ↗";position:absolute;bottom:10px;right:10px;z-index:2;pointer-events:none;background:var(--hot);color:#080808;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
- .project-card .caption span{color:#333}
- .explore-cursor{display:none!important}
-}
-
 </style>
 </head>
 <body data-page="home">
@@ -443,14 +313,14 @@ body[data-page="booking"]{background:#fff;color:#111}
 </section>
 <section id="multimedia" class="page multimedia" hidden>
  <div class="motion-intro"><div class="motion-count" id="motion-count">00</div><p>MULTIMEDIA</p></div>
- <div class="motion-controls"><aside class="motion-label">Multi Media | Motion Graphics &amp; Video editing</aside><button class="motion-sound" id="video-sound">◖ Sound off</button></div><div class="motion-scroll" id="motion-scroll">[scroll]</div>
+ <aside class="motion-label">Multi Media | Motion Graphics &amp; Video editing</aside><button class="motion-sound" id="video-sound">◖ Sound off</button><div class="motion-scroll" id="motion-scroll">[scroll]</div>
  <div id="film-stack" class="film-stack"></div>
  <footer class="page-footer"><button data-go="home">← Back to containers</button><button data-go="work">My work ↗</button></footer>
 </section>
 <section id="welcome" class="page welcome" hidden><div class="simple-center"><h1>HI! I AM RIYA.</h1><h2>WELCOME TO MY PORTFOLIO.</h2><p>Explore my experiments in design, motion and creative technology.</p><button data-go="work" class="pill">My work ↗</button><button data-go="home" class="pill outline">← Containers</button></div></section>
 <section id="game" class="page game" hidden><div class="game-layout"><div><span class="mini-label">PLAYGROUND</span><h1>PAPER<br>WORLD.</h1><p>A playful interactive experiment made through AI-assisted creative coding.</p><button class="pill" id="load-game">Play here →</button><a class="pill outline" href="https://playpaperworld.netlify.app/" target="_blank" rel="noopener">Open game ↗</a></div><div class="game-showcase" id="game-showcase"><div class="paper-world" aria-hidden="true"><span class="paper-sun"></span><span class="paper-hill one"></span><span class="paper-hill two"></span><span class="paper-hill three"></span><span class="paper-boat">➤</span></div><p>Paper World</p></div></div></section>
 <section id="playlist" class="page playlist" hidden><div class="playlist-layout"><div class="record" aria-hidden="true"><div class="record-center"><span>RIYA<br>SHARMA</span></div></div><div><span class="mini-label">LISTEN WHILE YOU EXPLORE</span><h1>PLAYLIST.</h1><p>A soundtrack for the creative process.</p><div id="spotify-player"></div><a id="spotify-link" class="pill" href="https://open.spotify.com/playlist/6wJHiX2Xa1OzEKY15sfyOS" target="_blank" rel="noopener">Open on Spotify ↗</a></div></div></section>
-<section id="resume" class="page resume" hidden><div class="resume-header"><h1>RESUME.</h1><a class="pill" href="./resume.pdf" download="Riya-Sharma-Resume.pdf">Download PDF ↓</a><a class="pill outline resume-open" href="./resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div><object class="resume-pdf" data="./resume.pdf" type="application/pdf"><p><a href="./resume.pdf" target="_blank" rel="noopener">Open the resume PDF ↗</a></p></object></section>
+<section id="resume" class="page resume" hidden><div class="resume-header"><h1>RESUME.</h1><a class="pill" href="./resume.pdf" download="Riya-Sharma-Resume.pdf">Download PDF ↓</a></div><object class="resume-pdf" data="./resume.pdf" type="application/pdf"><p><a href="./resume.pdf" target="_blank" rel="noopener">Open the resume PDF ↗</a></p></object></section>
 <section id="booking" class="page booking" hidden>
  <div class="booking-shell">
   <button data-go="home" class="booking-back">← Back to portfolio</button>
@@ -778,14 +648,12 @@ const crates=[
 ];
 let selected=null, busy=false,current="home",fromContainer=null,craneX=622,craneY=340,grip=0,armWidth=158,oldScroll=0,toastTimer,routeToken=0,soundEnabled=false,videoSound=false,context=null;
 let selectionTransform={x:0,y:0,s:1,r:0};
-let stageWidth=1244,stageHeight=844,PRESENT_X=622,crateScale=1,presentationScale=1,portraitLayout=false,idleDrop=340;
-const PRESENT_Y=235;
-const portraitPositions=new Map();
+let stageWidth=1244,PRESENT_X=622,crateScale=1;const PRESENT_Y=235;
 // Enlarge gently relative to Figma's original scene on wider displays.
 // Anchor the bottom edge at the original height and distribute the row across
 // the available width. Animation uses the same geometry as the resting crate.
-const layoutX=c=>portraitLayout?portraitPositions.get(c.id).x:c.x/(1244-c.w)*(stageWidth-c.w*crateScale);
-const layoutY=c=>portraitLayout?portraitPositions.get(c.id).y:c.y+c.h*(1-crateScale);
+const layoutX=c=>c.x/(1244-c.w)*(stageWidth-c.w*crateScale);
+const layoutY=c=>c.y+c.h*(1-crateScale);
 function placeCrate(c){
  c.el.style.left=(layoutX(c)+(crateScale-1)*c.w/2)+"px";
  c.el.style.top=layoutY(c)+"px";
@@ -798,77 +666,32 @@ function animate(ms,fn,easing=ease){if(reduce){fn(1);return Promise.resolve()}re
 function positionCrane(x,y,g=grip,w=armWidth){craneX=x;craneY=y;grip=g;armWidth=w;crane.style.left=x+"px";crane.style.setProperty("--drop",y+"px");crane.style.setProperty("--grip",g+"deg");crane.style.setProperty("--arm-width",w+"px")}
 function moveCrane(x,y,g,ms,w=armWidth){const xx=craneX,yy=craneY,gg=grip,ww=armWidth;return animate(ms,t=>positionCrane(lerp(xx,x,t),lerp(yy,y,t),lerp(gg,g,t),lerp(ww,w,t)))}
 function transformCrate(c,x,y,s=1,r=0){selectionTransform={x,y,s,r};c.el.style.transform="translate("+x+"px,"+y+"px) scale("+s*crateScale+") rotate("+r+"deg)"}
-/* Compute a distinct, vertical arrangement of the exact original sprites.
-   Leave enough room for the open housing above the pile and the status below. */
-function portraitGrid(scale){
- const lookup=id=>crates.find(c=>c.id===id);
- const rows=[["welcome"],["work","playlist"],["game","multimedia"],["about","resume"]].map(row=>row.map(lookup));
- const pad=Math.max(64,32/scale),gap=18,start=scale<.32?Math.max(265,420-(.32-scale)*2200):420;
- const rowUnits=rows.map(row=>Math.max(...row.map(c=>c.h)));
- const widthLimit=(stageWidth/2-26)/Math.max(...crates.map(c=>c.w));
- const heightLimit=(stageHeight-start-pad-gap*3)/rowUnits.reduce((a,b)=>a+b,0);
- crateScale=Math.max(.75,Math.min(1.5,widthLimit,heightLimit));
- let y=stageHeight-pad-gap*3-rowUnits.reduce((a,b)=>a+b,0)*crateScale;
- const firstY=y;
- idleDrop=Math.min(340,Math.max(180,firstY-115));
- portraitPositions.clear();
- rows.forEach((row,i)=>{
-  const rowHeight=rowUnits[i]*crateScale;
-  row.forEach((c,j)=>{
-   const center=row.length===1?stageWidth/2:stageWidth*(j===0?.25:.75);
-   portraitPositions.set(c.id,{x:center-c.w*crateScale/2,y:y+(rowHeight-c.h*crateScale)/2});
-  });
-  y+=rowHeight+gap;
- });
- document.documentElement.style.setProperty("--portrait-hero-y",Math.max(365,firstY-60)+"px");
- document.documentElement.style.setProperty("--portrait-hero-height",stageWidth/1244*164+"px");
-}
 function resize(){
- const w=innerWidth,h=innerHeight;
- const compact=w<=1100&&h>=w,top=compact?(w<=700?74:52):0;
- const available=Math.max(compact?346:160,h-top-(compact?60:0));
- const fitPortrait=Math.max(.12,Math.min(w/900,available/1320));
- let scale=Math.max(.15,Math.min(w/1244,h/844));
- // While moving or holding a crate, keep its virtual geometry stable. Only
- // refit the view on resize/rotation; reflow the seven sprites after return.
+ let scale=Math.min(innerWidth/1244,innerHeight/844);
+ if(innerWidth<=700)scale=Math.min(innerWidth/1244,(innerHeight-140)/844);
+ scale=Math.max(.15,scale);
+ // Keep the artwork's aspect ratio; widen the stage instead of stretching the crates.
+ // While a crate is held, preserve the animation's coordinate system until it returns.
  if(!selected&&!busy){
-  portraitLayout=compact;
-  if(compact){
-   scale=fitPortrait;
-   stageWidth=w/scale;stageHeight=available/scale;
-   portraitGrid(scale);
-   presentationScale=Math.min(1,stageWidth/1244*.98);
-  }else{
-   stageWidth=Math.max(1244,w/scale);stageHeight=844;
-   crateScale=1.025+Math.min(.115,Math.max(0,(stageWidth/1244-1)*.57));
-   presentationScale=1;idleDrop=340;
-  }
+  stageWidth=innerWidth<=700?1244:Math.max(1244,innerWidth/scale);
   PRESENT_X=stageWidth/2;
-  machine.classList.toggle("portrait-scene",portraitLayout);
+  crateScale=innerWidth<=700?1:1.025+Math.min(.115,Math.max(0,(stageWidth/1244-1)*.57));
   document.documentElement.style.setProperty("--scene-width",stageWidth+"px");
-  document.documentElement.style.setProperty("--scene-height",stageHeight+"px");
   for(const c of crates)if(c.el)placeCrate(c);
-  positionCrane(PRESENT_X,idleDrop,0,158);
- }else{
-  scale=Math.max(.08,Math.min(w/stageWidth,available/stageHeight));
+  positionCrane(PRESENT_X,340,0,158);
  }
- document.documentElement.style.setProperty("--scene-top",top+"px");
  document.documentElement.style.setProperty("--stage-scale",scale);
- document.documentElement.style.setProperty("--stage-height",scale*stageHeight+"px");
- document.documentElement.style.setProperty("--status-size",13/scale+"px");
- document.documentElement.style.setProperty("--status-pad-x",11/scale+"px");
- document.documentElement.style.setProperty("--status-pad-y",6/scale+"px");
- const hint=$(".about-bottom span");
- if(hint)hint.textContent=matchMedia("(pointer:coarse)").matches?"Tap the screen":"Move the cursor";
+ document.documentElement.style.setProperty("--stage-height",scale*844+"px");
 }
 addEventListener("resize",resize);resize();
+const mobile=document.createElement("div");mobile.className="mobile-picker";$(".home").append(mobile);
 for(const c of crates){
  const el=document.createElement("button");el.type="button";el.className="cargo";el.setAttribute("aria-label","Pick "+c.label+" container");el.dataset.crate=c.id;
  Object.assign(el.style,{width:c.w+"px",height:c.h+"px",backgroundPosition:-c.x+"px "+-c.y+"px",clipPath:"polygon("+c.outline.map(([x,y])=>(x-c.x)+"px "+(y-c.y)+"px").join(",")+")"});
- cargo.append(el);c.el=el;placeCrate(c);el.addEventListener("click",()=>pick(c.id));
+ cargo.append(el);c.el=el;placeCrate(c);el.addEventListener("click",()=>pick(c.id));const b=document.createElement("button");b.textContent=c.label+" ↗";b.addEventListener("click",()=>pick(c.id));mobile.append(b);
 }
 const texturesReady=ContainerGeometry.init(crates);
-function setCratesDisabled(value){crates.forEach(c=>c.el.disabled=value)}
+function setCratesDisabled(value){crates.forEach(c=>c.el.disabled=value);$$("button",mobile).forEach(b=>b.disabled=value)}
 function setStatus(label){instruction.textContent=label;instruction.hidden=!label}
 function sfx(kind){
  if(!soundEnabled)return;
@@ -882,24 +705,16 @@ function sfx(kind){
 }
 function fillPreview(id){let q=sections[id];opened.classList.toggle("is-dark",q.dark===true);let p=$("#preview-content");p.replaceChildren();let h=document.createElement("h2");h.textContent=q.title;p.append(h);if(q.subtitle){let sub=document.createElement(id==="welcome"?"h2":"p");sub.textContent=q.subtitle;p.append(sub)}let ex=document.createElement("button");ex.innerHTML="EXPLORE <span aria-hidden='true'>↗</span>";ex.addEventListener("click",()=>enter(id));p.append(ex);mobileExplore.textContent="Explore "+crates.find(c=>c.id===id).label+" ↗";mobileExplore.hidden=true}
 const mobileExplore=document.createElement("button");mobileExplore.className="mobile-explore";mobileExplore.hidden=true;mobileExplore.onclick=()=>selected&&enter(selected.id);$(".home").append(mobileExplore);
-positionCrane(PRESENT_X,idleDrop,0);
+positionCrane(PRESENT_X,340,0);
 const smooth=ContainerGeometry.smooth;
 function grabGeometry(c){return {center:layoutX(c)+c.w*crateScale/2,y:layoutY(c)-29,w:c.w*crateScale/2-8}}
 function setPresentation(scale,top,opacity=1){opened.style.transform="translateY("+(top-225)+"px) scale("+scale+")";opened.style.opacity=String(opacity)}
-function settlePresentation(){if(presentationScale===1){opened.style.transform="";opened.style.opacity=""}else setPresentation(presentationScale,225,1)}
-function zoomPresentation(progress){
- // Mobile needs a taller push-in to cover the upright viewport.
- const zoom=portraitLayout?Math.max(3.1,(stageHeight+360)/285):3.1;
- const top=portraitLayout?-190:225;
- setPresentation(lerp(presentationScale,zoom,progress),lerp(225,top,progress),1);
-}
 function setPreviewVisible(value){$("#preview-content").style.opacity=String(value);const button=$("#preview-content button");if(button)button.disabled=value<.99}
 function setOpenProgress(t){ContainerGeometry.setDoors(t);setPreviewVisible(smooth((t-.25)/.75))}
 async function pick(id){
  if(busy||current!=="home")return;
  if(selected){if(selected.id===id)return;await restore(false);if(busy)return}
  const c=crates.find(q=>q.id===id);if(!c)return;
- if(portraitLayout&&innerHeight<480)window.scrollTo(0,0);
  busy=true;selected=c;setCratesDisabled(true);returnBox.hidden=true;setStatus("Picking up…");
  await texturesReady;
  const g=grabGeometry(c),startX=craneX,startY=craneY;
@@ -929,7 +744,7 @@ async function pick(id){
  setPresentation(startScale,startTop,0);opened.hidden=false;crane.style.zIndex="9";
  let presenting=false;
  await animate(680,(_,r)=>{
-  const t=smooth(r),top=lerp(startTop,225,t),s=lerp(startScale,presentationScale,t);
+  const t=smooth(r),top=lerp(startTop,225,t),s=lerp(startScale,1,t);
   const incoming=smooth(r/.62),outgoing=1-smooth((r-.22)/.58);
   setPresentation(s,top,incoming);
   transformCrate(c,dx,dy+(top-startTop),lerp(1,1.18,t),0);
@@ -939,11 +754,11 @@ async function pick(id){
  },t=>t);
  crane.classList.add("presenting");
  c.el.classList.add("parked");c.el.style.opacity="";
- setPresentation(presentationScale,225,1);
+ setPresentation(1,225,1);
  // Both door panels are already closed over the interior. Now their free
  // edges swing out around fixed hinges, revealing the text behind them.
  await animate(730,t=>setOpenProgress(t));
- settlePresentation();setOpenProgress(1);
+ opened.style.transform="";opened.style.opacity="";setOpenProgress(1);
  setStatus("Explore the container");returnBox.hidden=false;mobileExplore.hidden=false;
  busy=false;setCratesDisabled(false);c.el.disabled=true;
 }
@@ -960,7 +775,7 @@ async function restore(leave=true){
   c.el.classList.remove("parked");c.el.classList.add("selected");
   transformCrate(c,dx,dy+(225-startTop),1.18,0);c.el.style.opacity="0";
   await animate(570,(_,r)=>{
-   const t=smooth(r),top=lerp(225,startTop,t),scale=lerp(presentationScale,startScale,t);
+   const t=smooth(r),top=lerp(225,startTop,t),scale=lerp(1,startScale,t);
    const incoming=smooth(r/.57),outgoing=1-smooth((r-.28)/.62);
    setPresentation(scale,top,outgoing);
    transformCrate(c,dx,dy+(top-startTop),lerp(1.18,1,t),0);
@@ -982,7 +797,7 @@ async function restore(leave=true){
  c.el.classList.remove("selected");placeCrate(c);c.el.style.opacity="";
  await animate(900,(_,r)=>{
   const up=smooth(r/.66),travel=smooth((r-.33)/.67);
-  positionCrane(lerp(g.center,PRESENT_X,travel),lerp(g.y,idleDrop,up),0,lerp(g.w+15,158,up));
+  positionCrane(lerp(g.center,PRESENT_X,travel),lerp(g.y,340,up),0,lerp(g.w+15,158,up));
  },t=>t);
  crane.style.zIndex="";selected=null;busy=false;resize();setStatus("Pick a container");setCratesDisabled(false);
 }
@@ -999,7 +814,7 @@ async function enter(id){
  // Keep the opened housing solid throughout the camera push-in. The old
  // fade exposed the empty home stage before the destination could appear.
  opened.style.opacity="1";
- await animate(650,t=>zoomPresentation(t));
+ await animate(650,t=>{opened.style.transform="scale("+lerp(1,3.1,t)+")";});
  fromContainer=id;
  route(id);
  // Only reset the housing after its home page is hidden.
@@ -1010,10 +825,10 @@ async function go(id){
  if(id==="home"&&current!=="home"&&fromContainer&&selected){
   // Prepare the full-sized housing before revealing the home stage, so
   // there is never a frame containing only an empty cable or missing crate.
-  busy=true;opened.hidden=false;zoomPresentation(1);setOpenProgress(1);
+  busy=true;opened.hidden=false;opened.style.transform="scale(3.1)";opened.style.opacity="1";setOpenProgress(1);
   positionCrane(PRESENT_X,214,0,158);
   route("home");
-  await animate(570,t=>zoomPresentation(1-t));
+  await animate(570,t=>{opened.style.transform="scale("+lerp(3.1,1,t)+")";});
   fromContainer=null;busy=false;await restore();return;
  }
  if(current==="home"&&selected&&id!=="home"){await restore();if(busy)return}
@@ -1029,7 +844,7 @@ function notify(msg){let t=$("#toast");t.textContent=msg;t.hidden=false;clearTim
 const contact=$("#contact"),talk=$("#talk"),menu=$("#contact-menu"),glide=$(".menu-glide");let contactClose;
 function openContact(){clearTimeout(contactClose);menu.hidden=false;talk.setAttribute("aria-expanded","true")}
 function closeContact(){clearTimeout(contactClose);menu.hidden=true;talk.setAttribute("aria-expanded","false");glide.style.opacity="0"}
-contact.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")openContact()});contact.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")contactClose=setTimeout(closeContact,160)});contact.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))openContact()});contact.addEventListener("focusout",e=>{if(!contact.contains(e.relatedTarget))closeContact()});talk.addEventListener("click",()=>menu.hidden?openContact():closeContact());
+contact.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")openContact()});contact.addEventListener("pointerleave",()=>{contactClose=setTimeout(closeContact,160)});contact.addEventListener("focusin",openContact);contact.addEventListener("focusout",e=>{if(!contact.contains(e.relatedTarget))closeContact()});talk.addEventListener("click",()=>menu.hidden?openContact():closeContact());
 $$("[data-contact]").forEach((b,i)=>{let glideTo=()=>{glide.style.transform="translateY("+b.offsetTop+"px)";glide.style.opacity="1";glide.style.top="0"};b.addEventListener("pointerenter",glideTo);b.addEventListener("focus",glideTo);b.addEventListener("click",()=>{const k=b.dataset.contact,url=CFG.contact[k];if(url){window.open(url,"_blank","noopener");closeContact()}else if(k==="booking"){go("booking")}else notify("This profile link hasn't been added yet.");})});menu.addEventListener("pointerleave",()=>glide.style.opacity="0");document.addEventListener("pointerdown",e=>{if(!contact.contains(e.target))closeContact()});
 // Final project gallery. Published Framer pages can preview in-place, with a
 // permanent external link. Behance and editor/preview URLs open directly.
