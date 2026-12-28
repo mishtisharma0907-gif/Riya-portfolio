@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R11-WORK-INTRO"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="portfolio-build" content="RIYA-R13-CLAW-CONTINUITY"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#febdd3"><title>Riya Sharma — Portfolio</title>
 <!-- RIYA-R9 — CONTENT EDITOR: projects, videos, links and photos -->
 <script>
@@ -19,16 +19,55 @@ window.PORTFOLIO = {
     "./intro-01.png", "./intro-02.png", "./intro-03.png",
     "./intro-04.png", "./intro-05.png", "./intro-06.png"
   ],
-  introInterval: 600,
-  // MY WORK — image and external project page (e.g. a Behance project)
+  introInterval: 550,
+  // MY WORK — replace a cover or URL here; video covers loop silently.
   projects: [
-    { title: "Brand identity", category: "Branding", image: "", url: "" },
-    { title: "Poster experiments", category: "Graphic design", image: "", url: "" },
-    { title: "Digital experiences", category: "UI / UX", image: "", url: "" },
-    { title: "Creative coding", category: "AI & interactive design", image: "", url: "" },
-    { title: "Electronic prototyping", category: "Physical computing", image: "", url: "" },
-    { title: "Visual explorations", category: "Typography & art direction", image: "", url: "" }
-  ],
+  {
+    "title": "MARA CARE FOR YOU",
+    "category": "Brand Identity",
+    "image": "./work-01.png",
+    "url": "https://www.behance.net/gallery/256796577/MARA"
+  },
+  {
+    "title": "MISHTI",
+    "category": "Culture Branding",
+    "image": "./work-02.png",
+    "url": "https://www.behance.net/gallery/257231493/INDIAN-SWEET-CULTURE-BRANDING"
+  },
+  {
+    "title": "KESTROWE ROOFING",
+    "category": "Brand Identity",
+    "image": "./work-03.png",
+    "url": "https://kestroweroofingbrandidentity.framer.website/",
+    "preview": true
+  },
+  {
+    "title": "MOTO",
+    "category": "Creative Coding",
+    "video": "./work-04.mp4",
+    "url": "https://framer.com/projects/Short-Instance--IrSZG1VlCcRDqeIiJmca-bSus5?node=fpgV4wgRV&view=preview&fullscreen=true"
+  },
+  {
+    "title": "PIXEL PLAY",
+    "category": "Electronic Engineering",
+    "image": "./Work-05.png",
+    "url": "https://pixelary.framer.website/page",
+    "preview": true
+  },
+  {
+    "title": "PIXLARY",
+    "category": "Creative Coding",
+    "image": "./Work-06.png",
+    "url": "https://pixelportrait.framer.website/",
+    "preview": true
+  },
+  {
+    "title": "VERBA VOLT",
+    "category": "Event Branding",
+    "image": "./Work-07.png",
+    "url": "https://www.behance.net/gallery/257243665/EVENT-BRANDING"
+  }
+],
   // MULTIMEDIA — MP4 video and optional preview image
   films: [
     { title: "Motion graphics", video: "./WhatsApp Video 2026-12-13 at 19.42.43.mp4", poster: "./Frame 24 (9).png" },
@@ -39,7 +78,13 @@ window.PORTFOLIO = {
     { title: "Motion Project 06", video: "./motion-06.mp4", poster: "./cover-06.png" }
   ],
   // LET’S TALK — professional profile links or booking link
-  contact: { linkedin: "", behance: "", instagram: "", booking: "" },
+  contact: {
+    linkedin: "https://www.linkedin.com/in/riya-sharma-861650384/",
+    behance: "https://www.behance.net/riyasharma334",
+    instagram: "https://www.instagram.com/edito.riya.l/",
+    // Optional: a public scheduling URL. Leave blank for the manual request calendar.
+    booking: ""
+  },
   spotify: "https://open.spotify.com/playlist/6wJHiX2Xa1OzEKY15sfyOS",
   game: "https://playpaperworld.netlify.app/",
   // ABOUT — approved public images only. Remove any entry you do not want visible.
@@ -83,8 +128,7 @@ window.PORTFOLIO = {
 .hero-title canvas{width:100%;height:100%;display:block}
 .gallery-word canvas{width:100vw;height:auto;max-width:none;flex:0 0 100vw}
 .rail{background:radial-gradient(circle at 7px 9px,#8d8981 0 1.5px,#f9f8f0 2.1px,transparent 2.9px) 10px 0/89px 20px repeat-x,linear-gradient(#f6f4eb,#dedad1 65%,#b5b1a9 90%,#98958d)}
-.crane.presenting .arm{opacity:0;transition:opacity .16s ease}
-.crane.presenting .gripper-hub{opacity:0}
+/* The whole claw remains visible behind the presented container. */
 .container-interior:before{display:none}
 .blank-wall{left:82px;top:111px;width:212px;height:119px;background-image:url('./open-light.webp');background-position:-603px -336px;transform:none;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 .opened.is-dark .container-interior,.opened.is-dark .blank-wall{background-image:url('./open-light.webp')}
@@ -117,7 +161,7 @@ window.PORTFOLIO = {
 .cargo .surface-label{z-index:1}
 .crane .arm{width:var(--arm-width,158px);transition:opacity .18s ease;will-change:transform,width}
 .crane .gripper-hub{transition:opacity .18s ease}
-.crane.presenting .arm,.crane.presenting .gripper-hub{opacity:0}
+.crane.presenting .arm,.crane.presenting .gripper-hub{opacity:1}
 
 
 /* Wide-screen layout and scalable display typography. */
@@ -156,6 +200,74 @@ window.PORTFOLIO = {
  clip-path:polygon(8px 0px,703px 0px,703px 309px,678px 309px,678px 306px,37px 306px,37px 309px,8px 309px);
 }
 
+
+/* Final gallery media: use each work's own aspect ratio. */
+.work-cycle img{visibility:hidden;pointer-events:none}
+.work-cycle img.is-current{visibility:visible}
+.project-card .canvas,.project-card:nth-child(3n) .canvas{aspect-ratio:var(--work-ratio,1.2);width:100%;isolation:isolate}
+.project-card .canvas img,.project-card .canvas video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;visibility:hidden;pointer-events:none}
+.project-card .canvas.has-media img,.project-card .canvas.has-media video{visibility:visible}
+.project-card .canvas.has-media .empty-art{visibility:hidden}
+.project-card .caption{width:100%}
+.project-card:last-child:nth-child(6n+1){grid-column:4/10}
+.more-behance{margin-top:18px}
+.project-modal{width:min(94vw,1240px);max-width:none;height:min(90dvh,900px);max-height:94dvh;background:#fff;padding:0;border:0;color:#111;box-shadow:0 18px 90px #0007;overflow:hidden}
+.project-modal[open]{display:flex;flex-direction:column}
+.project-modal::backdrop{background:#000c;backdrop-filter:blur(10px)}
+.project-preview-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #ddd}
+.project-preview-bar>div{flex:1;min-width:0}
+.project-preview-bar h2{font-size:16px;margin:0;overflow-wrap:anywhere}
+.project-preview-bar p{font-size:11px;color:#686868;margin:4px 0 0}
+.project-preview-bar .pill{background:var(--hot);border-color:var(--hot);color:#000;margin:0}
+#project-close{font-size:18px;border-radius:100%;width:36px;height:36px;flex-shrink:0;background:#eee}
+.project-preview-help{font-size:12px;color:#555;margin:0;padding:8px 18px;border-bottom:1px solid #eee}
+#project-preview-frame{flex:1;min-height:0}
+#project-preview-frame iframe{width:100%;height:100%;display:block;border:0}
+/* Custom request calendar: not a live availability or booking service. */
+body[data-page="booking"]{background:#fff;color:#111}
+.booking-shell{min-height:100svh;max-width:1130px;margin:auto;padding:130px 28px 100px;display:flex;flex-direction:column;justify-content:center}
+.booking-back{align-self:flex-start;font-size:12px;color:#555;margin-bottom:20px;padding:0}
+.booking-panel{border:1px solid #e1e1e1;box-shadow:0 14px 50px #00000008;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.9fr);border-radius:14px;overflow:hidden;align-items:start}
+.booking-panel>div{padding:28px 24px;min-width:0}
+.booking-info{align-self:stretch;background:#fff5f8;display:flex;flex-direction:column;border-right:1px solid #e9dce2}
+.book-name{font-size:11px;font-weight:700;letter-spacing:.04em;margin:0}
+.booking-info h1{font-size:clamp(32px,3.5vw,52px);line-height:.95;letter-spacing:-.07em;margin:16px 0 20px}
+.booking-info .book-length{font-size:14px;font-weight:700;margin:0 0 14px}
+.booking-info p:not(.book-name){font-size:14px;line-height:1.6}
+.booking-info .book-note{font-size:12px;line-height:1.6;color:#505050;margin-top:auto;padding-top:30px}
+.booking-panel h2{font-size:17px;margin:0 0 16px;line-height:1.3}
+.booking-calendar{border-right:1px solid #eee}
+.book-month-nav{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0 18px}
+.book-month-nav strong{font-size:14px;text-align:center}
+.book-month-nav button{width:34px;height:34px;border-radius:50%;background:#f6f6f6}
+.book-month-nav button:disabled{opacity:.28;cursor:default}
+.book-weekdays,.book-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.book-weekdays{font-size:10px;color:#676767;margin-bottom:7px}
+.book-days button{aspect-ratio:1;border-radius:50%;font-size:13px;font-weight:700;padding:0;min-width:0;background:#fff0f6;color:#9b2052}
+.book-days button[aria-pressed=true]{background:#111;color:#fff}
+.book-days button:not(:disabled):not([aria-pressed=true]):hover{background:var(--pink)}
+.book-days button:disabled{background:none;color:#b8b8b8;cursor:default;font-weight:400}
+.booking-calendar label{display:block;margin:24px 0 7px;font-size:12px;font-weight:700}
+#book-zone{width:100%;padding:12px 9px;border:1px solid #ddd;border-radius:7px;background:#fff;color:#111;font:12px var(--font)}
+.booking-times{align-self:stretch;display:flex;flex-direction:column}
+.booking-times h2{margin-bottom:6px}
+.book-small{font-size:11px;line-height:1.4;color:#6d6d6d;margin:0 0 17px}
+.book-slots{display:grid;gap:7px;overflow-y:auto;max-height:270px;padding:3px 5px 4px 3px;margin:0 -3px 14px}
+.book-slots button{padding:10px;border:1px solid #efc2d3;border-radius:7px;text-align:center;font-size:13px;color:#8f2c56;min-height:40px}
+.book-slots button:hover{background:#fff0f6}
+.book-slots button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#111;font-weight:700}
+.book-primary,.book-secondary{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:13px 16px;border-radius:999px;gap:6px}
+.book-primary{background:#111;color:#fff}
+.book-primary:disabled{opacity:.35;cursor:default}
+.book-secondary{border:1px solid #111;color:#111;background:#fff}
+.booking-request{grid-column:1/-1;border-top:1px solid #e5e5e5;background:#fff}
+.booking-request p{font-size:13px;line-height:1.5;margin:0 0 12px;color:#555}
+#book-message{display:block;width:100%;resize:vertical;padding:12px 14px;border:1px solid #e2e2e2;border-radius:8px;line-height:1.5;font:14px/1.5 var(--font);color:#111;background:#fafafa}
+.book-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.booking-request .book-status{margin:12px 0 0;font-size:12px}
+@media(max-width:920px){.booking-panel{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.booking-info{grid-column:1/-1;border:0;border-bottom:1px solid #e9dce2}.booking-info .book-note{padding-top:0}.booking-info h1{font-size:40px}}
+@media(max-width:620px){.booking-shell{padding:145px 14px 90px;justify-content:flex-start}.booking-panel{grid-template-columns:1fr}.booking-panel>div{padding:22px 18px}.booking-calendar{border-right:0;border-bottom:1px solid #eee}.book-days button{max-width:46px;width:100%;justify-self:center}.book-slots{max-height:240px}.project-card:last-child:nth-child(n){grid-column:1/7}.project-preview-bar{flex-wrap:wrap;padding:10px}.project-preview-bar>div{flex:1 1 60%}.project-preview-bar .pill{order:3;font-size:12px}.project-preview-bar #project-close{order:2}.project-preview-help{font-size:11px}}
+
 </style>
 </head>
 <body data-page="home">
@@ -190,7 +302,7 @@ window.PORTFOLIO = {
 </section>
 <section id="work" class="page work" hidden>
  <div class="work-intro"><div class="my-work-title"><span>MY</span><div id="work-cycle" class="work-cycle"></div><span>WORK</span></div><button class="scroll-cue" data-scroll="work-gallery">Scroll to explore ↓</button></div>
- <div id="work-gallery" class="work-gallery"><div class="gallery-word" aria-hidden="true">PORTFOLIO</div><div id="gallery-cards" class="gallery-cards"></div><p class="gallery-caption">I am a designer to brands<br>with something to say.</p></div>
+ <div id="work-gallery" class="work-gallery"><div class="gallery-word" aria-hidden="true">PORTFOLIO</div><div id="gallery-cards" class="gallery-cards"></div><p class="gallery-caption">I am a designer to brands<br>with something to say.</p><a class="pill outline more-behance" id="more-behance" target="_blank" rel="noopener noreferrer">View more on Behance ↗</a></div>
  <footer class="page-footer"><button data-go="home">← Back to containers</button><button data-go="multimedia">Multimedia ↗</button></footer>
 </section>
 <section id="about" class="page about" hidden>
@@ -209,11 +321,50 @@ window.PORTFOLIO = {
 <section id="game" class="page game" hidden><div class="game-layout"><div><span class="mini-label">PLAYGROUND</span><h1>PAPER<br>WORLD.</h1><p>A playful interactive experiment made through AI-assisted creative coding.</p><button class="pill" id="load-game">Play here →</button><a class="pill outline" href="https://playpaperworld.netlify.app/" target="_blank" rel="noopener">Open game ↗</a></div><div class="game-showcase" id="game-showcase"><div class="paper-world" aria-hidden="true"><span class="paper-sun"></span><span class="paper-hill one"></span><span class="paper-hill two"></span><span class="paper-hill three"></span><span class="paper-boat">➤</span></div><p>Paper World</p></div></div></section>
 <section id="playlist" class="page playlist" hidden><div class="playlist-layout"><div class="record" aria-hidden="true"><div class="record-center"><span>RIYA<br>SHARMA</span></div></div><div><span class="mini-label">LISTEN WHILE YOU EXPLORE</span><h1>PLAYLIST.</h1><p>A soundtrack for the creative process.</p><div id="spotify-player"></div><a id="spotify-link" class="pill" href="https://open.spotify.com/playlist/6wJHiX2Xa1OzEKY15sfyOS" target="_blank" rel="noopener">Open on Spotify ↗</a></div></div></section>
 <section id="resume" class="page resume" hidden><div class="resume-header"><h1>RESUME.</h1><a class="pill" href="./resume.pdf" download="Riya-Sharma-Resume.pdf">Download PDF ↓</a></div><object class="resume-pdf" data="./resume.pdf" type="application/pdf"><p><a href="./resume.pdf" target="_blank" rel="noopener">Open the resume PDF ↗</a></p></object></section>
-<section id="booking" class="page booking" hidden><div class="simple-center"><h1>LET'S TALK.</h1><p>Booking isn't connected yet.</p><button data-go="home" class="pill">Back to the portfolio</button></div></section>
+<section id="booking" class="page booking" hidden>
+ <div class="booking-shell">
+  <button data-go="home" class="booking-back">← Back to portfolio</button>
+  <div class="booking-panel">
+   <div class="booking-info">
+    <p class="book-name">RIYA SHARMA</p>
+    <h1>Let's talk.</h1>
+    <p class="book-length">30-minute design conversation</p>
+    <p>For project inquiries, internships and creative collaborations.</p>
+    <div class="book-note">Choose a preferred date and time, then share your request. A meeting is only confirmed after Riya replies.</div>
+   </div>
+   <div class="booking-calendar">
+    <h2>Select a date</h2>
+    <div class="book-month-nav"><button id="book-prev" aria-label="Previous month">←</button><strong id="book-month" aria-live="polite"></strong><button id="book-next" aria-label="Next month">→</button></div>
+    <div class="book-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="book-days" id="book-days"></div>
+    <label for="book-zone">Time zone</label>
+    <select id="book-zone"><option value="Asia/Kolkata">India Standard Time (IST)</option><option value="UTC">Coordinated Universal Time (UTC)</option><option value="Europe/London">London</option><option value="Europe/Paris">Central Europe</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Singapore">Singapore</option><option value="Australia/Sydney">Sydney</option></select>
+   </div>
+   <div class="booking-times">
+    <h2 id="book-date-label">Select a time</h2>
+    <p class="book-small">Suggested times · subject to confirmation</p>
+    <div id="book-slots" class="book-slots"></div>
+    <button id="book-prepare" class="book-primary" disabled>Prepare request ↗</button>
+   </div>
+   <div class="booking-request" id="book-request" hidden>
+    <h2>Your meeting request</h2>
+    <p>Copy this request and send it through Riya's professional profile. Nothing is sent automatically.</p>
+    <textarea id="book-message" readonly aria-label="Meeting request to copy" rows="4"></textarea>
+    <div class="book-actions"><button id="book-copy" class="book-primary">Copy request</button><a class="book-secondary" id="book-linkedin" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a></div>
+    <p class="book-status" role="status" id="book-status"></p>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
 <button id="audio-toggle" class="audio-toggle" aria-pressed="false" aria-label="Enable ambient sound"><span class="equalizer"><i></i><i></i><i></i></span><span id="audio-label">Sound off</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="explore-cursor" class="explore-cursor" aria-hidden="true">Explore ↗</div>
+<dialog id="project-modal" class="project-modal" aria-labelledby="project-preview-title">
+ <header class="project-preview-bar"><div><h2 id="project-preview-title"></h2><p id="project-preview-category"></p></div><a id="project-preview-link" class="pill" target="_blank" rel="noopener noreferrer">Open full project ↗</a><button id="project-close" aria-label="Close project">✕</button></header>
+ <p class="project-preview-help">If the preview is unavailable, use Open full project.</p>
+ <div id="project-preview-frame"></div>
+</dialog>
 <dialog id="film-modal" class="film-modal"><button id="film-close" class="close-film" aria-label="Close video">✕</button><div id="film-content"></div></dialog>
 <audio id="ambient" loop preload="none" src="./ambient.mp3"></audio>
 <!-- MASKED CONTAINER GEOMETRY / GALLERY AND NAVIGATION -->
@@ -655,19 +806,29 @@ function updateNav(id){$$(".nav button").forEach(b=>{if(b.dataset.go===id)b.setA
 function route(id,scroll=true){
  if(!$("#"+id)?.classList.contains("page"))id="home";
  routeToken++;current=id;document.body.dataset.page=id;$$(".page").forEach(p=>{p.hidden=p.id!==id;p.classList.toggle("active",p.id===id)});
- updateNav(id);if(scroll){window.scrollTo(0,0)}if(id!=="about")$("#photo-trail").replaceChildren();if(id==="work"){refreshWork();setTimeout(revealCards,150)}if(id==="multimedia")startFilmCount(routeToken);if(id==="playlist")setupSpotify();if(id!=="multimedia")pauseFilms();if(id!=="game"&&$("#game-showcase iframe")){let frame=$("#game-showcase iframe");frame.remove();$("#game-showcase").classList.remove("playing");$("#load-game").disabled=false}
+ updateNav(id);hideProjectExplore();if(id!=="work")pauseProjectCovers();if(id==="booking")refreshBooking();if(scroll){window.scrollTo(0,0)}if(id!=="about")$("#photo-trail").replaceChildren();if(id==="work"){refreshWork();setTimeout(revealCards,150)}if(id==="multimedia")startFilmCount(routeToken);if(id==="playlist")setupSpotify();if(id!=="multimedia")pauseFilms();if(id!=="game"&&$("#game-showcase iframe")){let frame=$("#game-showcase iframe");frame.remove();$("#game-showcase").classList.remove("playing");$("#load-game").disabled=false}
  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);closeContact();
 }
 async function enter(id){
  if(busy||selected?.id!==id)return;busy=true;returnBox.hidden=true;mobileExplore.hidden=true;setStatus("");sfx("door");
- await animate(650,t=>{opened.style.transform="scale("+lerp(1,3.1,t)+")";opened.style.opacity=String(1-Math.max(0,(t-.8)/.2));});
- fromContainer=id;opened.style.transform="";opened.style.opacity="";route(id);busy=false;
+ // Keep the opened housing solid throughout the camera push-in. The old
+ // fade exposed the empty home stage before the destination could appear.
+ opened.style.opacity="1";
+ await animate(650,t=>{opened.style.transform="scale("+lerp(1,3.1,t)+")";});
+ fromContainer=id;
+ route(id);
+ // Only reset the housing after its home page is hidden.
+ opened.style.transform="";opened.style.opacity="";busy=false;
 }
 async function go(id){
  if(busy)return;
  if(id==="home"&&current!=="home"&&fromContainer&&selected){
-  route("home");busy=true;opened.hidden=false;opened.style.transform="scale(3.1)";opened.style.opacity="0";setOpenProgress(1);
-  await animate(570,t=>{opened.style.transform="scale("+lerp(3.1,1,t)+")";opened.style.opacity=String(t)});
+  // Prepare the full-sized housing before revealing the home stage, so
+  // there is never a frame containing only an empty cable or missing crate.
+  busy=true;opened.hidden=false;opened.style.transform="scale(3.1)";opened.style.opacity="1";setOpenProgress(1);
+  positionCrane(PRESENT_X,214,0,158);
+  route("home");
+  await animate(570,t=>{opened.style.transform="scale("+lerp(3.1,1,t)+")";});
   fromContainer=null;busy=false;await restore();return;
  }
  if(current==="home"&&selected&&id!=="home"){await restore();if(busy)return}
@@ -677,7 +838,7 @@ async function go(id){
 $$("[data-go]").forEach(x=>x.addEventListener("click",()=>go(x.dataset.go)));
 $$("[data-scroll]").forEach(x=>x.addEventListener("click",()=>$("#"+x.dataset.scroll)?.scrollIntoView({behavior:reduce?"instant":"smooth"})));
 addEventListener("hashchange",()=>{let id=location.hash.slice(1);if(id!==current)go(id)});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#film-modal").open){$("#film-modal").close();return}if(current!=="home"||selected)go("home");closeContact()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#film-modal").open){$("#film-modal").close();return}if($("#project-modal").open){$("#project-modal").close();return}if(current!=="home"||selected)go("home");closeContact()}});
 function notify(msg){let t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)}
 // Shared hover/focus menu, touch-friendly click fallback.
 const contact=$("#contact"),talk=$("#talk"),menu=$("#contact-menu"),glide=$(".menu-glide");let contactClose;
@@ -685,49 +846,103 @@ function openContact(){clearTimeout(contactClose);menu.hidden=false;talk.setAttr
 function closeContact(){clearTimeout(contactClose);menu.hidden=true;talk.setAttribute("aria-expanded","false");glide.style.opacity="0"}
 contact.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")openContact()});contact.addEventListener("pointerleave",()=>{contactClose=setTimeout(closeContact,160)});contact.addEventListener("focusin",openContact);contact.addEventListener("focusout",e=>{if(!contact.contains(e.relatedTarget))closeContact()});talk.addEventListener("click",()=>menu.hidden?openContact():closeContact());
 $$("[data-contact]").forEach((b,i)=>{let glideTo=()=>{glide.style.transform="translateY("+b.offsetTop+"px)";glide.style.opacity="1";glide.style.top="0"};b.addEventListener("pointerenter",glideTo);b.addEventListener("focus",glideTo);b.addEventListener("click",()=>{const k=b.dataset.contact,url=CFG.contact[k];if(url){window.open(url,"_blank","noopener");closeContact()}else if(k==="booking"){go("booking")}else notify("This profile link hasn't been added yet.");})});menu.addEventListener("pointerleave",()=>glide.style.opacity="0");document.addEventListener("pointerdown",e=>{if(!contact.contains(e.target))closeContact()});
-// Project collage. Real images and external work links are supplied in content.js.
+// Final project gallery. Published Framer pages can preview in-place, with a
+// permanent external link. Behance and editor/preview URLs open directly.
 const cards=$("#gallery-cards"),cycle=$("#work-cycle");let cycleIndex=0;
-CFG.projects.forEach((p,i)=>{let el=document.createElement("button");el.type="button";el.className="project-card";el.setAttribute("aria-label","Explore "+p.title);let canvas=document.createElement("div");canvas.className="canvas";if(p.image){let im=new Image();im.src=p.image;im.alt=p.title;im.loading="lazy";canvas.append(im)}else{let placeholder=document.createElement("div");placeholder.className="empty-art";placeholder.textContent=p.title;canvas.append(placeholder)}let caption=document.createElement("div");caption.className="caption";let title=document.createElement("b");title.textContent=p.title;let label=document.createElement("span");label.textContent=p.category+" ↗";caption.append(title,label);el.append(canvas,caption);cards.append(el);el.addEventListener("click",()=>p.url?window.open(p.url,"_blank","noopener"):notify("Project link not added yet."));el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")$("#explore-cursor").classList.add("visible")});el.addEventListener("pointerleave",()=>$("#explore-cursor").classList.remove("visible"))});
-// The intro sequence is separate from the six larger project canvases.
-let introStarted=false;
-const introFrames=[];
+const projectModal=$("#project-modal"),projectVideos=[];
+const exploreBadge=$("#explore-cursor");
+$("#more-behance").href=CFG.contact.behance;
+$("#more-behance").hidden=!CFG.contact.behance;
+function hideProjectExplore(){exploreBadge.classList.remove("visible")}
+function pauseProjectCovers(){projectVideos.forEach(v=>v.pause())}
+function syncProjectVideo(v){
+  const r=v.getBoundingClientRect(),visible=r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+  if(current==="work"&&!reduce&&!document.hidden&&!projectModal.open&&visible){v.play().catch(()=>{})}else v.pause();
+}
+function syncProjectCovers(){projectVideos.forEach(syncProjectVideo)}
+const videoObserver=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>entries.forEach(e=>syncProjectVideo(e.target)),{threshold:[0,.1]}):null;
+document.addEventListener("visibilitychange",syncProjectCovers);
+function openProject(p){
+  hideProjectExplore();
+  if(!p.url){notify("Project link not added yet.");return}
+  if(!p.preview){window.open(p.url,"_blank","noopener,noreferrer");return}
+  $("#project-preview-title").textContent=p.title;
+  $("#project-preview-category").textContent=p.category;
+  $("#project-preview-link").href=p.url;
+  const f=document.createElement("iframe");
+  f.title=p.title+" — project preview";
+  f.src=p.url;
+  f.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
+  f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+  f.allowFullscreen=true;
+  $("#project-preview-frame").replaceChildren(f);
+  projectModal.showModal();pauseProjectCovers();
+}
+$("#project-close").onclick=()=>projectModal.close();
+projectModal.addEventListener("close",()=>{$("#project-preview-frame").replaceChildren();syncProjectCovers()});
+projectModal.addEventListener("click",e=>{if(e.target===projectModal)projectModal.close()});
+CFG.projects.forEach((p,i)=>{
+  const el=document.createElement("button");
+  el.type="button";el.className="project-card";el.setAttribute("aria-label","Explore "+p.title);
+  const canvas=document.createElement("div");canvas.className="canvas";
+  const placeholder=document.createElement("div");placeholder.className="empty-art";placeholder.textContent=p.title;canvas.append(placeholder);
+  function ready(w,h){if(w&&h){canvas.style.setProperty("--work-ratio",String(w/h));canvas.classList.add("has-media")}}
+  if(p.image){
+    const im=new Image();im.alt=p.title;im.decoding="async";im.loading="lazy";canvas.append(im);
+    im.addEventListener("load",()=>ready(im.naturalWidth,im.naturalHeight));
+    im.addEventListener("error",()=>{canvas.classList.remove("has-media");im.remove()});
+    im.src=p.image;if(im.complete&&im.naturalWidth)ready(im.naturalWidth,im.naturalHeight);
+  }else if(p.video){
+    const v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload="metadata";
+    v.setAttribute("muted","");v.setAttribute("playsinline","");
+    v.setAttribute("aria-hidden","true");v.tabIndex=-1;
+    v.addEventListener("loadedmetadata",()=>{ready(v.videoWidth,v.videoHeight);syncProjectVideo(v)});
+    v.addEventListener("error",()=>{canvas.classList.remove("has-media");v.pause();v.remove();videoObserver?.unobserve(v);const j=projectVideos.indexOf(v);if(j>=0)projectVideos.splice(j,1)});
+    canvas.append(v);projectVideos.push(v);v.src=p.video;videoObserver?.observe(v);
+  }
+  const caption=document.createElement("div");caption.className="caption";
+  const title=document.createElement("b");title.textContent=p.title;
+  const label=document.createElement("span");label.textContent=p.category+" ↗";caption.append(title,label);
+  el.append(canvas,caption);cards.append(el);
+  el.addEventListener("click",()=>openProject(p));
+  const show=e=>{if(current!=="work"||projectModal.open||e.pointerType!=="mouse")return;exploreBadge.style.left=e.clientX+"px";exploreBadge.style.top=e.clientY+"px";exploreBadge.classList.add("visible")};
+  el.addEventListener("pointerenter",show);el.addEventListener("pointermove",show);el.addEventListener("pointerleave",hideProjectExplore);el.addEventListener("pointercancel",hideProjectExplore);
+});
+// The six intro images stay mounted inside the square. Show the first
+// successfully loaded frame immediately, then switch only to ready frames.
+const introFrames=[];let introStarted=false,activeIntro=null,introFallbackStarted=false;
+function showIntro(frame){
+  if(activeIntro===frame)return;
+  if(activeIntro)activeIntro.im.classList.remove("is-current");
+  frame.im.classList.add("is-current");activeIntro=frame;
+}
+function addIntroFrame(src){
+  const im=new Image();im.alt="";im.setAttribute("aria-hidden","true");im.decoding="async";im.loading="eager";
+  const frame={im,ready:false,failed:false};introFrames.push(frame);cycle.append(im);
+  const ready=()=>{if(!im.naturalWidth)return;frame.ready=true;if(!activeIntro)showIntro(frame)};
+  im.addEventListener("load",ready);
+  im.addEventListener("error",()=>{frame.failed=true;if(!introFallbackStarted&&introFrames.every(f=>f.failed)){
+    introFallbackStarted=true;CFG.projects.filter(p=>p.image).forEach(p=>addIntroFrame(p.image));
+  }});
+  im.src=src;if(im.complete&&im.naturalWidth)ready();
+}
 function preloadIntro(){
-  if(introStarted)return;
-  introStarted=true;
-  (CFG.introImages||[]).forEach((src,i)=>{
-    const im=new Image();
-    im.alt="Selected work preview "+(i+1);
-    im.decoding="async";
-    const frame={im,ready:false};
-    introFrames.push(frame);
-    im.addEventListener("load",async()=>{
-      try{if(im.decode)await im.decode();}catch(e){}
-      frame.ready=im.naturalWidth>0;
-      if(current==="work"&&frame.ready&&!cycle.querySelector("img"))updateCycle();
-    },{once:true});
-    im.src=src;
-  });
+  if(introStarted)return;introStarted=true;
+  (CFG.introImages||[]).forEach(addIntroFrame);
 }
 function updateCycle(){
-  // Skip any frame still loading or missing. Never clear a visible frame
-  // until its replacement is ready, so there is no black flash.
   for(let n=0;n<introFrames.length;n++){
-    const frame=introFrames[cycleIndex++%introFrames.length];
-    if(frame.ready){cycle.replaceChildren(frame.im);return;}
+    const frame=introFrames[cycleIndex++%introFrames.length];if(frame.ready){showIntro(frame);return}
   }
 }
 function refreshWork(){
-  preloadIntro();
-  cycleIndex=0;
-  updateCycle();
+  preloadIntro();cycleIndex=0;updateCycle();
   $$(".project-card").forEach(c=>c.classList.remove("revealed"));
-  revealCards();
+  revealCards();requestAnimationFrame(syncProjectCovers);
 }
-setInterval(()=>{
-  if(current==="work"&&!reduce&&!document.hidden)updateCycle();
-},CFG.introInterval||600);
+setInterval(()=>{if(current==="work"&&!reduce&&!document.hidden)updateCycle()},CFG.introInterval||550);
 function revealCards(){if(current!=="work")return;$$(".project-card").forEach((el,i)=>{let r=el.getBoundingClientRect();if(r.top<innerHeight*.95)el.classList.add("revealed");if(!reduce&&el.classList.contains("revealed")){let px=Math.max(-18,Math.min(18,(innerHeight/2-r.top)*.022*(i%2?1:-1)));el.style.setProperty("--parallax",px+"px")}})}
-let scrollTick=false;addEventListener("scroll",()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{revealCards();scrollTick=false})}},{passive:true});
+let scrollTick=false;addEventListener("scroll",()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{revealCards();syncProjectCovers();scrollTick=false})}},{passive:true});
 addEventListener("pointermove",e=>{let c=$("#explore-cursor");c.style.left=e.clientX+"px";c.style.top=e.clientY+"px"});
 // About page cursor images are real photos supplied by Riya. They remain private in this preview.
 let lastX=-999,lastY=-999,lastTrail=0,photoCounter=0;function spawnPhoto(x,y){if(!CFG.photos.length)return;let now=performance.now();if(now-lastTrail<90||Math.hypot(x-lastX,y-lastY)<65)return;lastX=x;lastY=y;lastTrail=now;let im=new Image();im.className="trail-photo";im.alt="";im.src=CFG.photos[photoCounter++%CFG.photos.length];im.style.left=x+"px";im.style.top=y+"px";im.style.setProperty("--r",((Math.random()-.5)*22)+"deg");$("#photo-trail").append(im);while($("#photo-trail").children.length>12)$("#photo-trail").firstChild.remove();setTimeout(()=>im.remove(),1900)}
@@ -840,6 +1055,78 @@ drawPortfolioWord($(".gallery-word"),"var(--pink)",true);
 outlinedTitle($(".about-center h1"),"RIYA SHARMA");
 outlinedTitle($(".my-work-title>span:first-child"),"MY");
 outlinedTitle($(".my-work-title>span:last-child"),"WORK");
+// Request-only calendar. No live availability, recipient email, backend or
+// automatic confirmation: the visitor chooses a preference and sends it manually.
+const bookDays=$("#book-days"),bookSlots=$("#book-slots"),bookZone=$("#book-zone");
+let bookMonth=null,bookSelected=null,bookTime=null;
+function bookKey(d){return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+function bookToday(){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:bookZone.value,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const values=Object.fromEntries(parts.filter(p=>p.type!=="literal").map(p=>[p.type,p.value]));
+ return new Date(Date.UTC(+values.year,+values.month-1,+values.day));
+}
+function bookDateLabel(d){return new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}
+function bookClock(min){const h=Math.floor(min/60);return (h%12||12)+":"+String(min%60).padStart(2,"0")+" "+(h<12?"AM":"PM")}
+function bookNowMinutes(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:bookZone.value,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ return +parts.find(p=>p.type==="hour").value*60 + +parts.find(p=>p.type==="minute").value;
+}
+function bookClearRequest(){$("#book-request").hidden=true;$("#book-status").textContent="";$("#book-prepare").disabled=bookTime===null}
+function renderBookSlots(){
+ bookSlots.replaceChildren();
+ $("#book-date-label").textContent=bookSelected?new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}).format(bookSelected):"Select a date";
+ if(!bookSelected){$("#book-prepare").disabled=true;return}
+ const today=bookKey(bookToday()),earliest=bookKey(bookSelected)===today?bookNowMinutes()+30:0;
+ for(let m=9*60;m<=18*60;m+=30){
+  if(m<earliest)continue;
+  const b=document.createElement("button");b.type="button";b.textContent=bookClock(m);b.setAttribute("aria-pressed",String(bookTime===m));
+  b.addEventListener("click",()=>{bookTime=m;bookClearRequest();renderBookSlots();const selected=bookSlots.querySelector('[aria-pressed="true"]');selected?.focus({preventScroll:true})});bookSlots.append(b);
+ }
+ if(!bookSlots.children.length){const p=document.createElement("p");p.className="book-small";p.textContent="No suggested times remain today. Please select a later date.";bookSlots.append(p)}
+ $("#book-prepare").disabled=bookTime===null;
+}
+function renderBookMonth(){
+ const today=bookToday(),first=new Date(Date.UTC(bookMonth.getUTCFullYear(),bookMonth.getUTCMonth(),1)),last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0));
+ const offset=(first.getUTCDay()+6)%7;
+ $("#book-month").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",month:"long",year:"numeric"}).format(first);
+ $("#book-prev").disabled=first.getUTCFullYear()*12+first.getUTCMonth()<=today.getUTCFullYear()*12+today.getUTCMonth();
+ $("#book-next").disabled=first.getUTCFullYear()*12+first.getUTCMonth()>=today.getUTCFullYear()*12+today.getUTCMonth()+11;
+ bookDays.replaceChildren();
+ for(let i=0;i<offset;i++)bookDays.append(document.createElement("span"));
+ for(let d=1;d<=last.getUTCDate();d++){
+  const date=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),d)),b=document.createElement("button");
+  b.type="button";b.textContent=d;b.disabled=date<today;b.setAttribute("aria-label",bookDateLabel(date));
+  b.setAttribute("aria-pressed",String(!!bookSelected&&bookKey(date)===bookKey(bookSelected)));
+  b.addEventListener("click",()=>{bookSelected=date;bookTime=null;bookClearRequest();renderBookMonth();renderBookSlots();bookDays.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
+  bookDays.append(b);
+ }
+}
+function changeBookMonth(delta){bookMonth=new Date(Date.UTC(bookMonth.getUTCFullYear(),bookMonth.getUTCMonth()+delta,1));renderBookMonth()}
+$("#book-prev").onclick=()=>changeBookMonth(-1);
+$("#book-next").onclick=()=>changeBookMonth(1);
+bookZone.addEventListener("change",()=>{bookMonth=null;refreshBooking()});
+function refreshBooking(){
+ const today=bookToday();
+ bookSelected=new Date(today);if(bookNowMinutes()+30>18*60)bookSelected.setUTCDate(bookSelected.getUTCDate()+1);
+ bookMonth=new Date(Date.UTC(bookSelected.getUTCFullYear(),bookSelected.getUTCMonth(),1));
+ bookTime=null;bookClearRequest();renderBookMonth();renderBookSlots();
+}
+$("#book-linkedin").href=CFG.contact.linkedin;
+$("#book-prepare").onclick=()=>{
+ if(!bookSelected||bookTime===null)return;
+ if(bookSelected<bookToday()||(bookKey(bookSelected)===bookKey(bookToday())&&bookTime<bookNowMinutes()+30)){refreshBooking();notify("That time has passed. Please select another time.");return;}
+ const label=bookZone.selectedOptions[0].textContent;
+ $("#book-message").value="Hello Riya, I'd like to request a 30-minute professional design conversation on "+bookDateLabel(bookSelected)+" at "+bookClock(bookTime)+" ("+label+"). Please let me know if this time works for you. Thank you!";
+ $("#book-status").textContent="Request prepared — not sent or confirmed.";
+ $("#book-request").hidden=false;
+ $("#book-request").scrollIntoView({behavior:reduce?"instant":"smooth",block:"nearest"});
+};
+$("#book-copy").onclick=async()=>{
+ const field=$("#book-message");
+ try{await navigator.clipboard.writeText(field.value);$("#book-status").textContent="Copied. Open LinkedIn and paste the request into a message."}
+ catch(e){field.focus();field.select();$("#book-status").textContent="Select and copy the request, then send it through LinkedIn."}
+};
+
 route(location.hash.slice(1)||"home");
 
 </script>
